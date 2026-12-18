@@ -1,1 +1,7 @@
+# Entwicklungslog – Activity-Generator
 
+Jeder abgeschlossene Entwicklungsschritt ist eine Zeile. Neue Einträge werden unten angehängt.
+
+| Datum | Entwicklungsschritt | Aufgabenstellung / Prompt (Zusammenfassung) | Überprüfungen und Ergebnisse | Entscheidungen, Begründungen, nächste Schritte |
+|---|---|---|---|---|
+| 2026-12-18 | Arbeitsregeln definiert: CLAUDE.md und LOG.md angelegt, `sessions/`-Ordner repariert | Vor dem Bau der Website sollen Regeln gelten: LOG.md-Dokumentation pro Schritt, Session-Export vor dem Commit, Commit nur nach Freigabe, Push auf GitHub. Regeln zusätzlich in CLAUDE.md speichern. | `sessions` war eine leere Datei (1 Byte, nur Zeilenumbruch), kein Ordner; ersetzt durch Ordner `sessions/` mit `.gitkeep`. Dateien gegengelesen, Tabellenformat (5 Spalten) geprüft. Session-Export vorhanden: `sessions/2026-12-18_arbeitsregeln-und-claude-md.md` (11,8 KB). Sensibilitätsprüfung: keine Tokens, Passwörter, API-Keys oder E-Mail-Adressen gefunden; nur 3 lokale Dateipfade mit dem macOS-Benutzernamen. Diese wurden vor dem Commit mit Zustimmung des Nutzers durch `<projekt>` ersetzt (Repo ist öffentlich); erneute Suche ergab keine Treffer mehr. | Entscheidungen des Nutzers: Datei durch Ordner ersetzen, eine Tabelle mit neuesten Einträgen unten, CLAUDE.md mit Regeln plus Verweis auf SPEC.md. Nächste Schritte: Session exportieren, prüfen, nach Freigabe committen und pushen; danach Umsetzung der SPEC.md (Technik-Stack klären). |
