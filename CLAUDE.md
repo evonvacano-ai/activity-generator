@@ -1,6 +1,7 @@
 # CLAUDE.md – Arbeitsanweisungen für den Activity-Generator
 
 Projektgrundlage ist `SPEC.md` (Projektidee, Zielgruppe, Funktionen, Daten, Testfälle).
+Für Aussehen und Bedienung der Website gilt `DESIGN.md`. Der erste Entwurf umfasst nur das Frontend ohne Datenbank.
 Dokumentation, LOG.md-Einträge und Commit-Nachrichten werden auf Deutsch verfasst.
 
 ## Regel A: Entwicklungsschritte in LOG.md dokumentieren
