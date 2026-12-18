@@ -43,8 +43,11 @@ Farben sind als CSS-Variablen definiert, damit der Wechsel zwischen hell und dun
 | `--accent-sage` | `#8DA17D` | `#A3B894` | Dekor, Kategorie-Chips (Salbei) |
 | `--accent-honey` | `#E9B44C` | `#F0C36A` | Hervorhebungen, Kostenanzeige (Honig) |
 | `--border` | `#EADBC8` | `#44352B` | Rahmen, Trennlinien |
+| `--control-border` | `#9C8068` | `#8A7463` | Rahmen von Chips und Platzhalter (mind. 3 : 1) |
+| `--on-sage` | `#26301F` | `#1E2819` | Text auf Kategorie-Tags |
+| `--on-honey` | `#3B2A20` | `#231A15` | Text auf Info-Pillen |
 
-Hinweis: Textfarben auf den Hintergründen erreichen mindestens Kontrast 4,5 : 1 (WCAG AA). Beim Bauen mit einem Kontrastprüfer gegenprüfen.
+Hinweis: Textfarben auf den Hintergründen erreichen mindestens Kontrast 4,5 : 1, Rahmen von Bedienelementen mindestens 3 : 1 (WCAG AA). Das prüft `tests/contrast.test.js` automatisch gegen die Werte in `css/style.css`.
 
 ## 4. Typografie, Form und Bewegung
 
@@ -81,6 +84,8 @@ Jeder Filter hat eine kleine Überschrift und Auswahl-Chips. Standard ist jeweil
 | Dauer | eine Auswahl | bis 1 Std., 1–3 Std., halber Tag, ganzer Tag, Egal |
 | Kategorien | Mehrfachauswahl | Zuhause, Cozy, Party, Social (später erweiterbar) |
 
+"Egal" ignoriert den jeweiligen Filter. Bei den Kategorien reicht es, wenn eine der gewählten Kategorien zur Aktivität passt (ODER-Verknüpfung), damit nicht zu oft nichts gefunden wird. Aktivitäten ohne Kategorie erscheinen nur, wenn keine Kategorie gewählt ist.
+
 Unter den Filtern: großer Hauptbutton **"Aktivität generieren"** und ein kleiner Textbutton "Filter zurücksetzen".
 
 ### Ergebniskarte
@@ -89,7 +94,7 @@ Unter den Filtern: großer Hauptbutton **"Aktivität generieren"** und ein klein
 - Titel der Aktivität (Cantata One, groß)
 - Kurze Beschreibung (2–3 Sätze)
 - Info-Zeile mit zwei Angaben: **Kosten** (z. B. "ca. 5 €") und **Dauer** (z. B. "ca. 2 Std."), jeweils mit kleinem Icon
-- Untere Leiste: Button **"Andere Aktivität"**; Platz für spätere Buttons (Liken, Teilen)
+- Untere Leiste: Button **"Andere Aktivität"** und Hinweis "N passende Aktivitäten"; Platz für spätere Buttons (Liken, Teilen). Es wird nie zweimal hintereinander dieselbe Aktivität gezeigt. Gibt es nur einen Treffer, ist der Button deaktiviert und der Hinweis lautet "Das ist die einzige passende Aktivität."
 - Leerer Zustand: freundliche Meldung "Dazu fällt uns gerade nichts ein. Probier es mit weniger Filtern." plus Button "Filter zurücksetzen"
 
 ## 6. Responsives Verhalten
@@ -97,8 +102,8 @@ Unter den Filtern: großer Hauptbutton **"Aktivität generieren"** und ein klein
 | Breite | Verhalten |
 |---|---|
 | ab 900 px | Zwei Spalten, wie oben |
-| 600–899 px | Eine Spalte: erst Filter, dann Ergebnis; Chips umbrechen |
-| unter 600 px | Eine Spalte, Seitenabstand 16 px, Buttons über die volle Breite, Ergebniskarte erscheint direkt unter dem Button und wird automatisch ins Bild gescrollt |
+| 600–899 px | Eine Spalte: erst Filter, dann Ergebnis; Chips umbrechen; nach dem Generieren wird das Ergebnis ins Bild gescrollt |
+| unter 600 px | Eine Spalte, Seitenabstand 16 px, Buttons über die volle Breite, Ergebniskarte erscheint direkt unter dem Button und wird ins Bild gescrollt |
 
 ## 7. Barrierefreiheit
 
