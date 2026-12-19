@@ -3,105 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Der Activity-Generator schlägt dir passende Freizeitaktivitäten vor, je nach Tageszeit, Personenanzahl, Budget, Ort und Dauer.">
-  <title>Activity-Generator</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23B25427'/%3E%3Cpath d='M16 7l2.5 6.5L25 16l-6.5 2.5L16 25l-2.5-6.5L7 16l6.5-2.5z' fill='%23FFFBF5'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAF8F3">
+  <meta name="description" content="Planless? schlägt dir passende Freizeitaktivitäten vor, je nach Tageszeit, Ort, Personenanzahl, Budget und Dauer.">
+  <title>Planless? – Aktivitäten finden</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23293DB8'/%3E%3Cpath d='M16 7l2.5 6.5L25 16l-6.5 2.5L16 25l-2.5-6.5L7 16l6.5-2.5z' fill='%23FFF0AD'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div class="page">
-    <header class="kopf">
-      <h1>Activity-Generator</h1>
-      <p class="intro">Keine Idee, was du heute machen sollst? Wir helfen dir.</p>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html" class="nav-pille" aria-current="page">Entdecken</a></li>
+        <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Favoriten<span class="sr-only"> (kommt bald)</span></span></li>
+        <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Community<span class="sr-only"> (kommt bald)</span></span></li>
+      </ul>
+    </nav>
+
+    <header class="hero">
+      <h1>Planless?</h1>
+      <p class="claim">Less scrolling. More living.</p>
+      <p class="intro">Finde Aktivitäten, die zu deiner Stimmung, deinem Budget und deinem Tag passen.</p>
     </header>
 
-    <main class="haupt">
-      <section class="karte filter-karte" aria-labelledby="filter-titel">
-        <h2 id="filter-titel">Was suchst du?</h2>
+    <main>
+      <section class="filter" aria-labelledby="filter-titel">
+        <h2 id="filter-titel" class="schrift-titel">What’s the vibe?</h2>
 
         <form id="filter" autocomplete="off">
-          <fieldset class="gruppe">
-            <legend>Tageszeit</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="tageszeit" value="morgens"><span>Morgens</span></label>
-              <label class="chip"><input type="radio" name="tageszeit" value="nachmittags"><span>Nachmittags</span></label>
-              <label class="chip"><input type="radio" name="tageszeit" value="abends"><span>Abends</span></label>
-              <label class="chip"><input type="radio" name="tageszeit" value="nachts"><span>Nachts</span></label>
-              <label class="chip"><input type="radio" name="tageszeit" value="" checked><span>Egal</span></label>
+          <div class="selects">
+            <div class="feld">
+              <label for="f-tageszeit">Tageszeit?</label>
+              <select id="f-tageszeit" name="tageszeit">
+                <option value="" selected>Egal</option>
+                <option value="morgens">Morgens</option>
+                <option value="nachmittags">Nachmittags</option>
+                <option value="abends">Abends</option>
+                <option value="nachts">Nachts</option>
+              </select>
             </div>
-          </fieldset>
 
-          <fieldset class="gruppe">
-            <legend>Personenanzahl</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="personen" value="allein"><span>Allein</span></label>
-              <label class="chip"><input type="radio" name="personen" value="zweit"><span>Zu zweit</span></label>
-              <label class="chip"><input type="radio" name="personen" value="gruppe"><span>3–5</span></label>
-              <label class="chip"><input type="radio" name="personen" value="gross"><span>6 oder mehr</span></label>
-              <label class="chip"><input type="radio" name="personen" value="" checked><span>Egal</span></label>
+            <div class="feld">
+              <label for="f-ort">Wo?</label>
+              <select id="f-ort" name="ort">
+                <option value="" selected>Egal</option>
+                <option value="zuhause">Zuhause</option>
+                <option value="draussen">Draußen</option>
+                <option value="stadt">In der Stadt</option>
+              </select>
             </div>
-          </fieldset>
 
-          <fieldset class="gruppe">
-            <legend>Budget</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="budget" value="0"><span>Kostenlos</span></label>
-              <label class="chip"><input type="radio" name="budget" value="10"><span>bis 10 €</span></label>
-              <label class="chip"><input type="radio" name="budget" value="25"><span>bis 25 €</span></label>
-              <label class="chip"><input type="radio" name="budget" value="50"><span>bis 50 €</span></label>
-              <label class="chip"><input type="radio" name="budget" value="" checked><span>Egal</span></label>
+            <div class="feld">
+              <label for="f-personen">Mit wem?</label>
+              <select id="f-personen" name="personen">
+                <option value="" selected>Egal</option>
+                <option value="allein">Allein</option>
+                <option value="zweit">Zu zweit</option>
+                <option value="gruppe">3–5 Personen</option>
+                <option value="gross">6 oder mehr</option>
+              </select>
             </div>
-          </fieldset>
 
-          <fieldset class="gruppe">
-            <legend>Ort</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="ort" value="zuhause"><span>Zuhause</span></label>
-              <label class="chip"><input type="radio" name="ort" value="draussen"><span>Draußen</span></label>
-              <label class="chip"><input type="radio" name="ort" value="stadt"><span>In der Stadt</span></label>
-              <label class="chip"><input type="radio" name="ort" value="" checked><span>Egal</span></label>
+            <div class="feld">
+              <label for="f-budget">Budget pro Person?</label>
+              <select id="f-budget" name="budget">
+                <option value="" selected>Egal</option>
+                <option value="0">Kostenlos</option>
+                <option value="10">bis 10 €</option>
+                <option value="25">bis 25 €</option>
+                <option value="50">bis 50 €</option>
+              </select>
             </div>
-          </fieldset>
 
-          <fieldset class="gruppe">
-            <legend>Dauer</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="dauer" value="kurz"><span>bis 1 Std.</span></label>
-              <label class="chip"><input type="radio" name="dauer" value="mittel"><span>1–3 Std.</span></label>
-              <label class="chip"><input type="radio" name="dauer" value="halbtag"><span>Halber Tag</span></label>
-              <label class="chip"><input type="radio" name="dauer" value="ganztag"><span>Ganzer Tag</span></label>
-              <label class="chip"><input type="radio" name="dauer" value="" checked><span>Egal</span></label>
+            <div class="feld">
+              <label for="f-dauer">Wie lange?</label>
+              <select id="f-dauer" name="dauer">
+                <option value="" selected>Egal</option>
+                <option value="kurz">bis 1 Std.</option>
+                <option value="mittel">1–3 Std.</option>
+                <option value="halbtag">Halber Tag</option>
+                <option value="ganztag">Ganzer Tag</option>
+              </select>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset class="gruppe">
-            <legend>Kategorien <span class="hinweis">(mehrere möglich)</span></legend>
+          <fieldset class="lust">
+            <legend class="schrift-titel">Worauf hast du Lust? <span class="hinweis">(mehrere möglich)</span></legend>
             <div class="chips">
-              <label class="chip chip-kategorie"><input type="checkbox" name="kategorien" value="zuhause"><span>Zuhause</span></label>
-              <label class="chip chip-kategorie"><input type="checkbox" name="kategorien" value="cozy"><span>Cozy</span></label>
-              <label class="chip chip-kategorie"><input type="checkbox" name="kategorien" value="party"><span>Party</span></label>
-              <label class="chip chip-kategorie"><input type="checkbox" name="kategorien" value="social"><span>Social</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="cozy"><span>Cozy</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="partytime"><span>Partytime</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="social"><span>Social</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="sporty"><span>Sporty</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="creative"><span>Creative</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="foodie"><span>Foodie</span></label>
             </div>
           </fieldset>
 
           <div class="aktionen">
-            <button type="button" class="btn btn-primaer" id="generieren">Aktivität generieren</button>
+            <button type="button" class="btn btn-primaer" id="generieren">Make my day</button>
             <button type="button" class="btn btn-text" id="zuruecksetzen">Filter zurücksetzen</button>
           </div>
         </form>
       </section>
 
-      <section class="ergebnis-bereich" id="ergebnis" aria-live="polite" aria-label="Vorgeschlagene Aktivität">
-        <div class="karte platzhalter">
-          <p>Wähle deine Filter und lass dich überraschen.</p>
-          <noscript><p>Für den Generator wird JavaScript benötigt.</p></noscript>
-        </div>
+      <section class="ergebnis" id="ergebnis" aria-live="polite" aria-label="Vorgeschlagene Aktivität">
+        <noscript><p class="leer-text">Für Planless? wird JavaScript benötigt.</p></noscript>
       </section>
     </main>
 
     <footer class="fuss">
       <p>Erster Entwurf. Die Aktivitäten sind Beispiele und werden später aus einer Datenbank geladen.</p>
+      <p>Impressum und Datenschutz folgen vor der Veröffentlichung.</p>
     </footer>
   </div>
 

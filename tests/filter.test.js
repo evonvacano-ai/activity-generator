@@ -31,6 +31,31 @@ test("Daten: Pflichtfelder, gültige Werte und eindeutige IDs", () => {
   }
 });
 
+test("Daten: angegebene Bilder existieren und sind in CREDITS.md nachgewiesen", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const root = path.join(__dirname, "..");
+  const credits = fs.readFileSync(path.join(root, "images", "CREDITS.md"), "utf8");
+  let mitBild = 0;
+  for (const a of ACTIVITIES) {
+    if (!a.bild) continue;
+    mitBild++;
+    assert.ok(/^images\/[\w-]+\.(jpg|webp|png)$/.test(a.bild), `${a.id}: ungültiger Bildpfad ${a.bild}`);
+    assert.ok(fs.existsSync(path.join(root, a.bild)), `${a.id}: Datei fehlt: ${a.bild}`);
+    assert.ok(credits.includes(path.basename(a.bild)), `${a.id}: nicht in images/CREDITS.md`);
+  }
+  assert.ok(mitBild > 0, "mindestens ein Bild erwartet");
+});
+
+test("Daten: Beispiel-Aktivität 'Pasta selbst machen' aus dem Mockup", () => {
+  const p = ACTIVITIES.find((a) => a.titel === "Pasta selbst machen");
+  assert.ok(p);
+  assert.equal(p.dauerMin, 90);
+  assert.equal(p.kosten, 8);
+  assert.ok(p.personenMin <= 2 && p.personenMax >= 2, "geeignet zu zweit");
+  assert.ok(p.kategorien.includes("cozy"));
+});
+
 test("Daten: jeder Filterwert hat mindestens eine Aktivität", () => {
   for (const t of F.TAGESZEITEN) assert.ok(F.filterActivities(ACTIVITIES, { tageszeit: t }).length > 0, t);
   for (const o of F.ORTE) assert.ok(F.filterActivities(ACTIVITIES, { ort: o }).length > 0, o);
@@ -50,7 +75,7 @@ test("Testfall 1 (SPEC.md): abends, zu zweit, zuhause, max. 10 €", () => {
   assert.deepEqual(treffer.map((a) => a.id), ACTIVITIES.filter(passt).map((a) => a.id));
   // bewusst nicht passende Beispiele sind ausgeschlossen
   const ids = treffer.map((a) => a.id);
-  assert.ok(!ids.includes("a02"), "a02 kostet 25 €");
+  assert.ok(!ids.includes("a02"), "a02 kostet 15 €");
   assert.ok(!ids.includes("a11"), "a11 ist draußen und morgens");
   assert.ok(!ids.includes("a06"), "a06 ist erst ab 3 Personen");
 });

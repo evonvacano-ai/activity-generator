@@ -11,7 +11,7 @@
 
   var TAGESZEITEN = ["morgens", "nachmittags", "abends", "nachts"];
   var ORTE = ["zuhause", "draussen", "stadt"];
-  var KATEGORIEN = ["zuhause", "cozy", "party", "social"];
+  var KATEGORIEN = ["cozy", "partytime", "social", "sporty", "creative", "foodie"];
 
   // Bereiche der Filter-Chips. "Egal" wird als null/leer dargestellt und ignoriert den Filter.
   var PERSONEN_BEREICHE = {

@@ -1,11 +1,11 @@
-# Activity-Generator
+# Planless? (Activity-Generator)
 
-Eine kleine Website für Leute, die Langeweile haben und Ideen für ihre Freizeit suchen. Du wählst Tageszeit,
-Personenanzahl, Budget, Ort, Dauer und Kategorien und bekommst eine zufällige, passende Aktivität vorgeschlagen.
+Eine kleine Website für Leute, die Langeweile haben und Ideen für ihre Freizeit suchen. Du wählst Tageszeit, Ort,
+Personenanzahl, Budget pro Person, Dauer und Kategorien und bekommst eine zufällige, passende Aktivität vorgeschlagen.
 Projektidee und Testfälle stehen in [SPEC.md](SPEC.md), Gestaltung in [DESIGN.md](DESIGN.md).
 
 **Stand:** Erster Frontend-Entwurf ohne Datenbank. Die Aktivitäten stammen aus einer Beispielliste in `js/data.js`.
-Likes, Favoriten, Teilen, eigene Vorschläge und Kommentare folgen später.
+Favoriten, Teilen, eigene Vorschläge und Kommentare folgen später (die Buttons und Menüpunkte sind schon sichtbar, aber deaktiviert).
 
 ## Starten
 
@@ -25,7 +25,7 @@ Benötigt Node.js (ab Version 20), keine weiteren Pakete:
 node --test
 ```
 
-Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispieldaten und die Farbkontraste.
+Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispieldaten samt Bildnachweisen und die Farbkontraste.
 
 ## Aufbau
 
@@ -35,6 +35,7 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 | `js/data.js` | Beispiel-Aktivitäten |
 | `js/filter.js` | Filter und Zufallsauswahl (ohne DOM, getestet) |
 | `js/app.js` | Bedienung der Oberfläche |
-| `fonts/` | Cantata One und Smooch Sans (selbst gehostet) |
+| `fonts/` | Licorice und DM Sans (selbst gehostet) |
+| `images/` | Fotos zu den Aktivitäten (Pexels) und `CREDITS.md` |
 | `tests/` | Automatische Tests |
 | `LOG.md`, `sessions/` | Entwicklungslog und exportierte Sitzungen |
