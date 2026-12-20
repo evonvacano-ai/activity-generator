@@ -5,7 +5,7 @@ Personenanzahl, Budget pro Person, Dauer und Kategorien und bekommst eine zufäl
 Projektidee und Testfälle stehen in [SPEC.md](SPEC.md), Gestaltung in [DESIGN.md](DESIGN.md).
 
 **Stand:** Frontend mit Supabase-Anbindung für die Aktivitäten (nur Lesen). Solange in `js/config.js` keine Zugangsdaten stehen, nutzt die Seite die Beispielliste aus `js/data.js`.
-Favoriten, Teilen, eigene Vorschläge und Kommentare folgen später (die Buttons und Menüpunkte sind schon sichtbar, aber deaktiviert).
+Favoriten ("Merken") werden im Browser gespeichert (`localStorage`), ohne Anmeldung, und auf der Seite `favoriten.html` angezeigt. Teilen, eigene Vorschläge und Kommentare folgen später (die Buttons und Menüpunkte sind schon sichtbar, aber deaktiviert).
 
 ## Starten
 
@@ -40,13 +40,23 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html`, `css/style.css` | Seite und Gestaltung |
+| `index.html`, `favoriten.html`, `css/style.css` | Seiten und Gestaltung |
 | `js/data.js` | Beispiel-Aktivitäten (Fallback und Quelle für `supabase/seed.sql`) |
 | `js/config.js`, `js/api.js` | Supabase-Zugangsdaten und Laden der Aktivitäten |
 | `supabase/` | Datenbankschema und Beispieldaten (SQL) |
 | `js/filter.js` | Filter und Zufallsauswahl (ohne DOM, getestet) |
-| `js/app.js` | Bedienung der Oberfläche |
-| `fonts/` | Licorice und DM Sans (selbst gehostet) |
+| `js/format.js`, `js/favoriten.js` | Formatierung und Favoriten-Speicher (ohne DOM, getestet) |
+| `js/ui.js` | Gemeinsame Bausteine der Oberfläche (Icons, Foto, Zähler) |
+| `js/app.js`, `js/favoriten-seite.js` | Bedienung der Seiten Entdecken und Favoriten |
+| `fonts/` | Reenie Beanie und DM Sans (selbst gehostet) |
 | `images/` | Fotos zu den Aktivitäten (Pexels) und `CREDITS.md` |
 | `tests/` | Automatische Tests |
 | `LOG.md`, `sessions/` | Entwicklungslog und exportierte Sitzungen |
+
+## Ausblick (offene Entscheidungen)
+
+- **Likes und Favoriten ohne Registrierung:** anonyme Supabase-Anmeldung (echte User-ID pro Browser, absicherbar mit Row Level Security) oder nur `localStorage` (einfacher, aber nicht geräteübergreifend). Noch nicht entschieden.
+- **Eigene Vorschläge und Kommentare:** eigene Tabellen (z. B. `suggestions`, `comments`), Schreibrecht für den Browser nur mit Längenlimits. Vorschläge zuerst unveröffentlicht und erst nach Freigabe sichtbar.
+- **Bilder:** Aktuell steht in der Spalte `bild` nur ein Pfad (`images/…`), die Dateien liegen im Projekt. Bei vielen Aktivitäten oder Bildern von Nutzer*innen wäre Supabase Storage (öffentlicher Bucket, URL in `bild`) sinnvoll. Dann auch: Dateigröße und Typ begrenzen, Bilder vor dem Hochladen verkleinern, Rechte klären (bisher `images/CREDITS.md`).
+- **Viele Aktivitäten:** Bisher lädt `js/api.js` alle Zeilen auf einmal. Bei sehr großen Datenmengen sollte der Filter in der Datenbank laufen und nur die nötigen Spalten geladen werden.
+- **Veröffentlichung und Datenschutz:** Hosting der Seite, Impressum und Datenschutzerklärung (Supabase als Auftragsverarbeiter erwähnen).

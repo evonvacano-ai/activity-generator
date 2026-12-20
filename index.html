@@ -11,21 +11,25 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <header class="kopf">
+    <div class="kopf-inner">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html" class="nav-pille" aria-current="page">Entdecken</a></li>
+          <li><a href="favoriten.html" class="nav-pille">Favoriten<span class="nav-zahl" data-fav-count hidden></span><span class="sr-only" data-fav-count-sr></span></a></li>
+          <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Community<span class="sr-only"> (kommt bald)</span></span></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <h1>Planless?</h1>
+        <p class="claim">Less scrolling. More living.</p>
+        <p class="intro">Finde Aktivitäten, die zu deiner Stimmung, deinem Budget und deinem Tag passen.</p>
+      </div>
+    </div>
+  </header>
+
   <div class="page">
-    <nav class="nav" aria-label="Hauptnavigation">
-      <ul>
-        <li><a href="index.html" class="nav-pille" aria-current="page">Entdecken</a></li>
-        <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Favoriten<span class="sr-only"> (kommt bald)</span></span></li>
-        <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Community<span class="sr-only"> (kommt bald)</span></span></li>
-      </ul>
-    </nav>
-
-    <header class="hero">
-      <h1>Planless?</h1>
-      <p class="claim">Less scrolling. More living.</p>
-      <p class="intro">Finde Aktivitäten, die zu deiner Stimmung, deinem Budget und deinem Tag passen.</p>
-    </header>
-
     <main>
       <section class="filter" aria-labelledby="filter-titel">
         <h2 id="filter-titel" class="schrift-titel">What’s the vibe?</h2>
@@ -121,6 +125,9 @@
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/filter.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/favoriten.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

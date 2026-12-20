@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#E4EDFA">
+  <meta name="description" content="Deine gemerkten Aktivitäten bei Planless? auf einen Blick.">
+  <title>Planless? – Deine Favoriten</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23293DB8'/%3E%3Cpath d='M16 7l2.5 6.5L25 16l-6.5 2.5L16 25l-2.5-6.5L7 16l6.5-2.5z' fill='%23FFF0AD'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kopf kopf-klein">
+    <div class="kopf-inner">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html" class="nav-pille">Entdecken</a></li>
+          <li><a href="favoriten.html" class="nav-pille" aria-current="page">Favoriten<span class="nav-zahl" data-fav-count hidden></span><span class="sr-only" data-fav-count-sr></span></a></li>
+          <li><span class="nav-pille nav-aus" aria-disabled="true" title="Kommt bald">Community<span class="sr-only"> (kommt bald)</span></span></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <h1>Favoriten</h1>
+        <p class="claim">Deine gemerkten Ideen.</p>
+        <p class="intro">Sie werden nur in diesem Browser gespeichert, du brauchst dafür kein Konto.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="fav-seite">
+      <div class="fav-leiste">
+        <p class="fav-anzahl" id="fav-anzahl"></p>
+        <a href="index.html" class="btn btn-text">Zurück zum Entdecken</a>
+      </div>
+      <div id="fav-meldung" class="fav-meldung" role="status" aria-live="polite"></div>
+      <section id="fav-liste" aria-label="Deine Favoriten">
+        <noscript><p class="leer-text">Für Planless? wird JavaScript benötigt.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <p>Erster Entwurf. Die Aktivitäten sind Beispiele.</p>
+      <p>Impressum und Datenschutz folgen vor der Veröffentlichung.</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/favoriten.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/favoriten-seite.js"></script>
+</body>
+</html>

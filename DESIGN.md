@@ -1,7 +1,7 @@
 # DESIGN.md – Gestaltung von Planless?
 
 Dieses Dokument legt Look and Feel der Website fest. Grundlage ist das eigene Mockup (`design/planlos.png`) und das Farbkonzept
-(`design/Farbkonzept.jpg`). Inhaltliche Grundlage ist `SPEC.md`. Der erste Entwurf umfasst **nur das Frontend** ohne Datenbankanbindung.
+(`design/Farbkonzept.jpg`). Inhaltliche Grundlage ist `SPEC.md`. Die Daten kommen seit Schritt 7 aus Supabase (nur Lesen). Favoriten werden im Browser gespeichert (`localStorage`).
 Weitere Funktionen kommen schrittweise dazu.
 
 ## 1. Grundentscheidungen
@@ -9,27 +9,30 @@ Weitere Funktionen kommen schrittweise dazu.
 | Thema | Entscheidung |
 |---|---|
 | Name | **Planless?** (Arbeitstitel im Projekt: Activity-Generator) |
-| Stimmung | Frisch und verspielt: Cremeweiß, kräftiges Royalblau, Buttergelb und Altrosa, Schreibschrift, Polaroid-Foto |
+| Stimmung | Modern und clean: Cremeweiß und Hellblau, kräftiges Royalblau, Buttergelb und Altrosa als Akzente, große Fläche statt vieler Dekoration, Schreibschrift nur für Logo und Überschriften |
 | Bedienung der Filter | Alles auf einer Seite, darunter der große Button "Make my day". Hauptbutton auf einem Laptop eventuell erst nach etwas Scrollen sichtbar (wegen der großzügigen Abstände) |
 | Farbmodus | Nur hell. Ein Dunkelmodus ist vorerst gestrichen und kann später ergänzt werden |
 | Geräte | Desktop first, danach Anpassung für Tablet und Smartphone |
 | Sprache | Claim und Hauptbutton englisch ("Less scrolling. More living.", "Make my day", "What's the vibe?"), alle Bedienelemente, Beschriftungen und Meldungen deutsch mit du-Ansprache |
 
-## 2. Umfang des ersten Entwurfs
+## 2. Umfang
 
 Enthalten:
-- Navigation: **Entdecken** (aktiv), **Favoriten** und **Community** (sichtbar, aber deaktiviert, "kommt bald")
-- Kopfbereich mit Logo "Planless?", Claim und Einleitungssatz
-- Filterbereich (siehe Abschnitt 5)
+- Navigation: **Entdecken**, **Favoriten** (mit Zähler der gemerkten Aktivitäten) und **Community** (sichtbar, aber deaktiviert, "kommt bald")
+- Kopfbereich über die volle Breite mit Logo "Planless?", Claim und Einleitungssatz
+- Filterbereich als weiße Karte (siehe Abschnitt 5)
 - Ergebnis als Polaroid mit Foto, Titel, Beschreibung, Dauer, Personenanzahl und Kosten pro Person
 - Button "Andere Idee" für einen neuen Vorschlag mit denselben Filtern, Link "Filter zurücksetzen"
 - Hinweis, wenn keine Aktivität zu den Filtern passt
+- **Merken:** Schalter im Ergebnis ("Merken" / "Gemerkt"), speichert die Aktivität im Browser
+- **Favoritenseite** (`favoriten.html`): Karten der gemerkten Aktivitäten, Entfernen mit "Rückgängig", leerer Zustand
 
-Noch nicht enthalten (später, laut SPEC.md): Merken/Favoritenliste, Teilen, eigene Aktivitäten vorschlagen, Kommentare.
-Die Buttons "Merken" und "Teilen" sind im Ergebnis bereits sichtbar, aber deaktiviert ("kommt bald").
+Noch nicht enthalten (später, laut SPEC.md): Teilen, eigene Aktivitäten vorschlagen, Kommentare, Community.
+Der Button "Teilen" ist im Ergebnis bereits sichtbar, aber deaktiviert ("kommt bald").
 Impressum und Datenschutz sind vor einer Veröffentlichung Pflicht und stehen bisher nur als Hinweis im Fußbereich.
 
-Datenbasis im ersten Entwurf: eine kleine feste Liste von Beispiel-Aktivitäten in `js/data.js`. Sie wird später durch die Datenbank ersetzt.
+Datenbasis: Tabelle `activities` in Supabase (Lesen). Ohne Zugangsdaten in `js/config.js` dient die Beispielliste `js/data.js` als Rückfall.
+Favoriten: nur die IDs der Aktivitäten im `localStorage` des Browsers (Schlüssel `planless.favoriten.v1`), ohne Anmeldung, nicht geräteübergreifend.
 
 ## 3. Farben
 
@@ -56,32 +59,42 @@ Farben sind als CSS-Variablen in `css/style.css` definiert. Die ersten sechs sta
 
 ## 4. Typografie, Form und Bewegung
 
-- **Schreibschrift** (Logo, "What's the vibe?", "Worauf hast du Lust?", Ergebnistitel, Bildunterschrift am Polaroid): **Dancing Script Bold** (SIL OFL).
+- **Schreibschrift** (Logo, "What's the vibe?", "Worauf hast du Lust?", Ergebnistitel, Bildunterschrift am Polaroid): **Reenie Beanie** (SIL OFL), eine dünne Handschrift, die nur groß eingesetzt wird.
   Im Mockup ist Moontime vorgesehen. Sie ist nicht frei lizenziert (nur privat kostenlos, nicht bei Google Fonts). Die erste Ersatzschrift Licorice war zu fein und schlecht lesbar,
-  deshalb wurde nach einem Vergleich (`design/schriftvergleich.png`) Dancing Script Bold gewählt. Ein Tausch ist über `--font-script` möglich, siehe `fonts/README.md`.
+  deshalb wurde nach einem Vergleich (`design/schriftvergleich.png`) zunächst Dancing Script Bold gewählt. Sie wirkte nicht modern genug, nach einem zweiten Vergleich
+  (`design/schriftvergleich-2.png`) wird jetzt Reenie Beanie ausprobiert. Ein Tausch ist über `--font-script` möglich, siehe `fonts/README.md`.
 - **Fließtext und Bedienelemente:** **DM Sans** (variabel, Gewichte 100–1000), Fallback `system-ui, sans-serif`. Beschriftungen und Buttons 600–700. Fließtext 17 px mit Zeilenhöhe 1,6.
-- Größen (Desktop): Logo 7 rem, Zwischenüberschriften in Schreibschrift 2,75 rem, Ergebnistitel 3,25 rem, Claim 1,5 rem, Hauptbutton 1,625 rem.
+- Größen (Desktop): Logo bis 11,5 rem, Zwischenüberschriften in Schreibschrift 3,5 rem, Ergebnistitel 4,25 rem, Claim bis 2,25 rem (DM Sans 800), Hauptbutton 1,625 rem.
 - Einbindung: Schriftdateien (`.woff2`) liegen im Projekt unter `fonts/` und werden per `@font-face` mit `font-display: swap` geladen (kein Google-Fonts-Link, aus Datenschutzgründen).
 - Ecken: Ergebnisbereich 32 px, Buttons, Chips, Dropdowns und Nav-Pillen voll abgerundet (Pill-Form).
 - Schatten: weich, bläulich (z. B. Hauptbutton `0 12px 32px rgba(41, 61, 184, 0.35)`), Polaroid grau.
-- Polaroid: weißer Rahmen, leicht gedreht (-5°), gelber Glow dahinter. Bild quadratisch (600 × 600), Bildunterschrift in Schreibschrift zeigt den Ort ("Zuhause", "Draußen", "In der Stadt"). Ohne Foto erscheint ein Emoji der ersten Kategorie auf Buttergelb.
+- Polaroid: weißer Rahmen, leicht gedreht (-3°), gelber Glow dahinter. Bild quadratisch (600 × 600), Bildunterschrift in Schreibschrift zeigt den Ort ("Zuhause", "Draußen", "In der Stadt"). Ohne Foto erscheint ein Emoji der ersten Kategorie auf Buttergelb.
 - Bewegung: kurze, sanfte Übergänge (150–250 ms) beim Hover und beim Erscheinen des Ergebnisses; bei `prefers-reduced-motion` entfallen Animationen.
 
 ## 5. Layout (Desktop first)
 
-Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px), zentriert. Großzügige Abstände: zwischen den Hauptabschnitten 72–96 px, zwischen Feldern 28–32 px, Innenabstand im Ergebnisbereich 56 px. Aufbau von oben nach unten:
+Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über die **volle Breite**, Texte sind linksbündig an der Inhaltsspalte ausgerichtet. Großzügige Abstände: zwischen den Hauptabschnitten 72 px, zwischen Feldern 28–32 px, Innenabstand der Karten 56 px. Aufbau von oben nach unten:
 
-1. **Navigation** rechts oben: drei Pillen (Entdecken aktiv in Buttergelb, Favoriten und Community gestrichelt und ausgegraut)
-2. **Kopfbereich:** Logo "Planless?" mit gelbem Glow, Claim "Less scrolling. More living.", Einleitungssatz
-3. **Filterbereich** (zentriert):
+1. **Kopfbereich** (volle Breite, hellblau, unten abgerundet, gelber Glow rechts):
+   - **Navigation** rechts oben: drei Pillen (aktive Seite in Buttergelb, Favoriten mit Zähler, Community gestrichelt und ausgegraut)
+   - Logo "Planless?" in Schreibschrift, Claim "Less scrolling. More living.", Einleitungssatz
+2. **Filterbereich** als weiße Karte, die 88 px in den Kopfbereich hineinragt:
    - Überschrift "What's the vibe?"
    - Fünf Dropdowns nebeneinander, jeweils mit Beschriftung darüber
-   - Überschrift "Worauf hast du Lust?" mit sechs Kategorie-Chips (Mehrfachauswahl)
-   - Hauptbutton **"Make my day"**, darunter Textlink "Filter zurücksetzen"
-4. **Ergebnisbereich** (erst nach dem Klick sichtbar), hellblaue Fläche:
-   - links das Polaroid, rechts Kategorie-Tags, Titel, Info-Zeile, Beschreibung, "Merken" und "Teilen"
+   - Überschrift "Worauf hast du Lust?" mit sechs Kategorie-Chips (Mehrfachauswahl, linksbündig)
+   - Hauptbutton **"Make my day"** mit Textlink "Filter zurücksetzen" daneben
+3. **Ergebnisbereich** (erst nach dem Klick sichtbar), hellblaue Fläche:
+   - links das Polaroid, rechts Kategorie-Tags, Titel, Info-Zeile, Beschreibung, "Merken" (Schalter) und "Teilen"
    - unten Trennlinie, "Andere Idee", "Filter zurücksetzen" und Hinweis "N passende Aktivitäten"
-5. **Fußbereich:** Hinweis zum Entwurf, Platz für Impressum und Datenschutz
+4. **Fußbereich:** Hinweis zum Entwurf, Platz für Impressum und Datenschutz
+
+### Favoritenseite
+
+- Kopfbereich wie auf der Startseite, aber kleiner: Überschrift "Favoriten", Claim "Deine gemerkten Ideen.", Hinweis, dass die Favoriten nur in diesem Browser gespeichert werden
+- Leiste mit Anzahl ("3 Favoriten") und Link "Zurück zum Entdecken"
+- Raster aus weißen Karten (3 Spalten Desktop, 2 Tablet, 1 Handy), neueste Favoriten zuerst. Jede Karte: Foto (oder Emoji auf Buttergelb) mit Ort-Etikett, Herz-Button oben rechts zum Entfernen, Kategorie-Tags, Titel in Schreibschrift, Dauer/Personen/Kosten, Beschreibung
+- Entfernen blendet eine Meldung mit "Rückgängig" ein (Fokus springt dorthin, Screenreader erhalten die Meldung über `role="status"`)
+- Leerer Zustand: Herz-Symbol, "Noch nichts gemerkt", Erklärung und Button "Ideen entdecken"
 
 ### Filter
 
@@ -110,10 +123,10 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px), zentriert. Großzügige Ab
 
 | Breite | Verhalten |
 |---|---|
-| ab 1100 px | Fünf Dropdowns nebeneinander, Polaroid links neben dem Text |
+| ab 1100 px | Fünf Dropdowns nebeneinander, Polaroid links neben dem Text, Favoriten in 3 Spalten |
 | 860–1099 px | Drei Dropdowns pro Zeile, Polaroid links neben dem Text |
 | 600–859 px | Polaroid über dem Text, Chips umbrechen |
-| unter 600 px | Seitenabstand 20 px, zwei Dropdowns pro Zeile, Nav-Pillen zentriert in einer Zeile, Buttons über die volle Breite |
+| unter 600 px | Seitenabstand 20 px, zwei Dropdowns pro Zeile, Nav-Pillen zentriert in einer Zeile, Buttons über die volle Breite, Favoriten einspaltig |
 
 ## 7. Barrierefreiheit
 
@@ -122,6 +135,7 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px), zentriert. Großzügige Ab
 - Neues Ergebnis wird Screenreadern angekündigt (`aria-live="polite"`)
 - Gewählte Chips sind nicht nur durch Farbe erkennbar (zusätzlich Haken-Symbol und Rahmen)
 - Deaktivierte Navigationspunkte und Buttons haben den Zusatz "(kommt bald)" für Screenreader
+- "Merken" ist ein Schalter (`aria-pressed`), der Zähler in der Navigation wird Screenreadern vorgelesen
 - Mindesthöhe für Bedienelemente: 44 px
 - Fotos sind dekorativ (`alt=""`), der Titel steht direkt daneben
 - Sinnvolle Seitentitel, `lang="de"`
@@ -130,7 +144,9 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px), zentriert. Großzügige Ab
 
 - Moontime statt Dancing Script, sobald eine lizenzierte Datei vorliegt
 - Fotos für die übrigen Aktivitäten (bisher 13 von 40, siehe `images/CREDITS.md`)
-- Gestaltung von Favoritenliste, Community (Kommentare, Vorschläge) und Mobilnavigation bei mehr Menüpunkten (mit der jeweiligen Funktion)
+- Gestaltung von Community (Kommentare, Vorschläge) und Mobilnavigation bei mehr Menüpunkten (mit der jeweiligen Funktion)
+- Favoriten sind nur im Browser gespeichert, eine geräteübergreifende Speicherung (z. B. anonyme Supabase-Anmeldung) ist offen
+- Reenie Beanie ist eine Testschrift: bei Bedarf gegen eine besser lesbare Schrift tauschen
 - Impressum und Datenschutzerklärung vor der Veröffentlichung
 - Entscheidung, ob die handgezeichneten Pfeile über dem Hauptbutton aus dem Mockup noch ergänzt werden (bisher weggelassen, um Platz über dem Seitenumbruch zu sparen)
 - Dunkelmodus (bei Bedarf später)

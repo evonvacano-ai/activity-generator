@@ -1,10 +1,14 @@
-/* Oberfläche von Planless?: liest die Filter, zeigt Vorschläge an. */
+/* Oberfläche von Planless? (Entdecken): liest die Filter, zeigt Vorschläge an, merkt Favoriten. */
 (function () {
   "use strict";
 
   var Filter = window.ActivityFilter;
+  var Fmt = window.ActivityFormat;
+  var Ui = window.ActivityUi;
   var Api = window.ActivityApi;
+  var el = Ui.el;
   var CONFIG = window.PLANLESS_CONFIG || {};
+  var favoriten = window.ActivityFavs.create(window.ActivityFavs.browserSpeicher());
   var AKTIVITAETEN = []; // wird beim Start aus Supabase geladen (ohne Zugangsdaten: lokale Beispieldaten)
 
   var form = document.getElementById("filter");
@@ -12,38 +16,7 @@
   var btnGenerieren = document.getElementById("generieren");
   var btnZuruecksetzen = document.getElementById("zuruecksetzen");
 
-  var KATEGORIE_NAMEN = {
-    cozy: "Cozy", partytime: "Partytime", social: "Social",
-    sporty: "Sporty", creative: "Creative", foodie: "Foodie"
-  };
-  var ORT_NAMEN = { zuhause: "Zuhause", draussen: "Draußen", stadt: "In der Stadt" };
-
-  // Ersatz für das Foto, wenn zu einer Aktivität (noch) kein Bild vorhanden ist
-  var KATEGORIE_EMOJI = {
-    cozy: "🛋️", partytime: "🪩", social: "🎲", sporty: "🚴", creative: "🎨", foodie: "🍝"
-  };
-  var STANDARD_EMOJI = "✨";
-
-  var SVG_ANFANG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var ICON_DAUER = SVG_ANFANG + '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  var ICON_PERSONEN = SVG_ANFANG +
-    '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>' +
-    '<path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.5 14.4c2.4.7 4 2.6 4 5.6"/></svg>';
-  var ICON_KOSTEN = SVG_ANFANG +
-    '<circle cx="12" cy="12" r="9"/><path d="M15.5 9A4 4 0 0 0 9 10.5v3A4 4 0 0 0 15.5 15M7 11h6M7 13h6"/></svg>';
-  var ICON_HERZ = SVG_ANFANG +
-    '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
-  var ICON_TEILEN = SVG_ANFANG + '<path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>';
-
   var letzteId = null;
-
-  function el(tag, klasse, text) {
-    var e = document.createElement(tag);
-    if (klasse) e.className = klasse;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
 
   function leseAuswahl() {
     var daten = new FormData(form);
@@ -62,39 +35,34 @@
     };
   }
 
-  function formatKosten(euro) {
-    return euro === 0 ? "kostenlos" : euro.toLocaleString("de-DE") + " € pro Person";
+  /** "Merken"-Schalter: speichert die Aktivität in den Favoriten (aria-pressed zeigt den Zustand an). */
+  function merkenButton(a) {
+    var b = el("button", "btn btn-leise btn-merken");
+    b.type = "button";
+    function aktualisieren() {
+      var gemerkt = favoriten.has(a.id);
+      b.setAttribute("aria-pressed", gemerkt ? "true" : "false");
+      b.replaceChildren();
+      b.insertAdjacentHTML("beforeend", gemerkt ? Ui.ICONS.herzVoll : Ui.ICONS.herz);
+      b.appendChild(el("span", null, gemerkt ? "Gemerkt" : "Merken"));
+    }
+    b.addEventListener("click", function () {
+      favoriten.toggle(a.id);
+      aktualisieren();
+      Ui.zeigeFavoritenZahl(favoriten.count());
+    });
+    aktualisieren();
+    return b;
   }
 
-  function formatDauer(minuten) {
-    if (minuten < 120) return minuten + " min";
-    var std = Math.round((minuten / 60) * 2) / 2; // auf halbe Stunden runden
-    return std.toLocaleString("de-DE") + " Std.";
-  }
-
-  function formatPersonen(min, max) {
-    if (min === max) return min === 1 ? "Allein" : min === 2 ? "Zu zweit" : min + " Personen";
-    if (max === Infinity || max >= 20) return "Ab " + min + " Personen";
-    if (min === 1) return "1–" + max + " Personen";
-    return min + "–" + max + " Personen";
-  }
-
-  function infoPunkt(icon, text) {
-    var li = el("li", "info");
-    li.insertAdjacentHTML("beforeend", icon);
-    li.appendChild(el("span", null, text));
-    return li;
-  }
-
-  function leiseButton(icon, text) {
+  function teilenButton() {
     var b = el("button", "btn btn-leise");
     b.type = "button";
-    b.disabled = true; // folgt mit Favoriten bzw. Teilen-Funktion
+    b.disabled = true; // folgt mit der Teilen-Funktion
     b.title = "Kommt bald";
-    b.insertAdjacentHTML("beforeend", icon);
-    b.appendChild(el("span", null, text));
-    var sr = el("span", "sr-only", " (kommt bald)");
-    b.appendChild(sr);
+    b.insertAdjacentHTML("beforeend", Ui.ICONS.teilen);
+    b.appendChild(el("span", null, "Teilen"));
+    b.appendChild(el("span", "sr-only", " (kommt bald)"));
     return b;
   }
 
@@ -111,8 +79,7 @@
   }
 
   function zeigeLaden() {
-    var p = el("p", "leer-text", "Aktivitäten werden geladen …");
-    ausgabe.replaceChildren(p);
+    ausgabe.replaceChildren(el("p", "leer-text", "Aktivitäten werden geladen …"));
   }
 
   function zeigeLadefehler(fehler) {
@@ -151,60 +118,26 @@
     ersetzeInhalt(karte, mitFokus ? "button" : null);
   }
 
-  function baueFoto(a) {
-    var foto = el("div", "foto");
-    var emoji = KATEGORIE_EMOJI[a.kategorien[0]] || STANDARD_EMOJI;
-    function zeigeEmoji() {
-      foto.replaceChildren();
-      var s = el("span", null, emoji);
-      s.setAttribute("aria-hidden", "true");
-      foto.appendChild(s);
-    }
-    if (a.bild) {
-      var img = el("img");
-      img.src = a.bild;
-      img.alt = "";
-      img.loading = "lazy";
-      img.addEventListener("error", zeigeEmoji);
-      foto.appendChild(img);
-    } else {
-      zeigeEmoji();
-    }
-    return foto;
-  }
-
   function zeigeAktivitaet(a, anzahlTreffer, mitFokus) {
     var karte = el("article", "ergebnis-karte");
     var inhalt = el("div", "ergebnis-inhalt");
 
     // Polaroid mit Foto (oder Emoji) und Ort als Bildunterschrift
     var polaroid = el("figure", "polaroid");
-    polaroid.appendChild(baueFoto(a));
-    polaroid.appendChild(el("figcaption", null, ORT_NAMEN[a.ort] || ""));
+    polaroid.appendChild(Ui.baueFoto(a));
+    polaroid.appendChild(el("figcaption", null, Fmt.ORT_NAMEN[a.ort] || ""));
     inhalt.appendChild(polaroid);
 
     var text = el("div", "ergebnis-text");
-    if (a.kategorien.length) {
-      var tags = el("ul", "tags");
-      a.kategorien.forEach(function (k) {
-        tags.appendChild(el("li", "tag", KATEGORIE_NAMEN[k] || k));
-      });
-      text.appendChild(tags);
-    }
+    var tags = Ui.tagListe(a);
+    if (tags) text.appendChild(tags);
     text.appendChild(el("h2", null, a.titel));
-
-    var infos = el("ul", "infos");
-    infos.appendChild(infoPunkt(ICON_DAUER, formatDauer(a.dauerMin)));
-    infos.appendChild(infoPunkt(ICON_PERSONEN, formatPersonen(a.personenMin, a.personenMax)));
-    infos.appendChild(infoPunkt(ICON_KOSTEN, formatKosten(a.kosten)));
-    text.appendChild(infos);
-
+    text.appendChild(Ui.infoListe(a));
     text.appendChild(el("p", "beschreibung", a.beschreibung));
 
-    // Platz für spätere Funktionen (Favoriten, Teilen)
     var leiste = el("div", "karten-leiste");
-    leiste.appendChild(leiseButton(ICON_HERZ, "Merken"));
-    leiste.appendChild(leiseButton(ICON_TEILEN, "Teilen"));
+    leiste.appendChild(merkenButton(a));
+    leiste.appendChild(teilenButton());
     text.appendChild(leiste);
     inhalt.appendChild(text);
     karte.appendChild(inhalt);
@@ -272,5 +205,6 @@
   btnGenerieren.addEventListener("click", generieren);
   btnZuruecksetzen.addEventListener("click", zuruecksetzen);
 
+  Ui.zeigeFavoritenZahl(favoriten.count());
   ladeDaten();
 })();
