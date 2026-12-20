@@ -3,7 +3,9 @@
   "use strict";
 
   var Filter = window.ActivityFilter;
-  var AKTIVITAETEN = window.ACTIVITIES;
+  var Api = window.ActivityApi;
+  var CONFIG = window.PLANLESS_CONFIG || {};
+  var AKTIVITAETEN = []; // wird beim Start aus Supabase geladen (ohne Zugangsdaten: lokale Beispieldaten)
 
   var form = document.getElementById("filter");
   var ausgabe = document.getElementById("ergebnis");
@@ -106,6 +108,36 @@
 
   function leereAusgabe() {
     ausgabe.replaceChildren();
+  }
+
+  function zeigeLaden() {
+    var p = el("p", "leer-text", "Aktivitäten werden geladen …");
+    ausgabe.replaceChildren(p);
+  }
+
+  function zeigeLadefehler(fehler) {
+    var karte = el("div", "leer-karte");
+    karte.appendChild(el("h2", null, "Aktivitäten konnten nicht geladen werden"));
+    karte.appendChild(el("p", null, "Bitte prüfe deine Internetverbindung und versuche es noch einmal."));
+    var btn = el("button", "btn btn-sekundaer", "Erneut versuchen");
+    btn.type = "button";
+    btn.addEventListener("click", ladeDaten);
+    karte.appendChild(btn);
+    ausgabe.replaceChildren(karte);
+    if (window.console) console.error("Laden der Aktivitäten fehlgeschlagen:", fehler);
+  }
+
+  function ladeDaten() {
+    btnGenerieren.disabled = true;
+    zeigeLaden();
+    var quelle = CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY
+      ? Api.ladeAktivitaeten(CONFIG)
+      : Promise.resolve(window.ACTIVITIES || []); // Fallback, solange Supabase nicht eingerichtet ist
+    quelle.then(function (liste) {
+      AKTIVITAETEN = liste;
+      btnGenerieren.disabled = false;
+      leereAusgabe();
+    }, zeigeLadefehler);
   }
 
   function zeigeLeer(mitFokus) {
@@ -239,4 +271,6 @@
 
   btnGenerieren.addEventListener("click", generieren);
   btnZuruecksetzen.addEventListener("click", zuruecksetzen);
+
+  ladeDaten();
 })();
