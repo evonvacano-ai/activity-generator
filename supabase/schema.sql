@@ -1,5 +1,6 @@
 -- Planless? – Datenbankschema (Supabase / PostgreSQL)
 -- Im Supabase-Dashboard unter "SQL Editor" ausführen, danach seed.sql.
+-- Für die Community-Seite (Vorschläge) zusätzlich community.sql ausführen.
 
 create table if not exists public.activities (
   id            text primary key,

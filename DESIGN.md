@@ -18,7 +18,7 @@ Weitere Funktionen kommen schrittweise dazu.
 ## 2. Umfang
 
 Enthalten:
-- Navigation: **Entdecken**, **Favoriten** (mit Zähler der gemerkten Aktivitäten) und **Community** (sichtbar, aber deaktiviert, "kommt bald")
+- Navigation: **Entdecken**, **Favoriten** (mit Zähler der gemerkten Aktivitäten) und **Community**
 - Kopfbereich über die volle Breite mit Logo "Planless?", Claim und Einleitungssatz
 - Filterbereich als weiße Karte (siehe Abschnitt 5)
 - Ergebnis als Polaroid mit Foto, Titel, Beschreibung, Dauer, Personenanzahl und Kosten pro Person
@@ -26,12 +26,14 @@ Enthalten:
 - Hinweis, wenn keine Aktivität zu den Filtern passt
 - **Merken:** Schalter im Ergebnis ("Merken" / "Gemerkt"), speichert die Aktivität im Browser
 - **Favoritenseite** (`favoriten.html`): Karten der gemerkten Aktivitäten, Entfernen mit "Rückgängig", leerer Zustand
+- **Community-Seite** (`community.html`): Vorschlagsformular (Titel, Beschreibung, Ort, Dauer, Kosten, Personen, Tageszeit, Kategorien, optionaler Name) in der weißen Karte über dem Kopfbereich, darunter die freigegebenen Vorschläge als Karten wie bei den Favoriten. Fehler stehen direkt am Feld (Rot, mit Text), nach dem Absenden erscheint eine Bestätigung. Freigegebene Vorschläge erscheinen auch im Generator mit dem Etikett "Von der Community"
 
-Noch nicht enthalten (später, laut SPEC.md): Teilen, eigene Aktivitäten vorschlagen, Kommentare, Community.
+Noch nicht enthalten (später, laut SPEC.md): Teilen, Kommentare.
 Der Button "Teilen" ist im Ergebnis bereits sichtbar, aber deaktiviert ("kommt bald").
 Impressum und Datenschutz sind vor einer Veröffentlichung Pflicht und stehen bisher nur als Hinweis im Fußbereich.
 
 Datenbasis: Tabelle `activities` in Supabase (Lesen). Ohne Zugangsdaten in `js/config.js` dient die Beispielliste `js/data.js` als Rückfall.
+Community: Tabelle `suggestions` in Supabase. Der Browser darf Vorschläge nur einreichen (immer unveröffentlicht) und nur freigegebene lesen. Freigabe von Hand im Supabase-Dashboard (Spalte `freigegeben`).
 Favoriten: nur die IDs der Aktivitäten im `localStorage` des Browsers (Schlüssel `planless.favoriten.v1`), ohne Anmeldung, nicht geräteübergreifend.
 
 ## 3. Farben
@@ -144,7 +146,7 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über
 
 - Moontime statt Dancing Script, sobald eine lizenzierte Datei vorliegt
 - Fotos für die übrigen Aktivitäten (bisher 13 von 40, siehe `images/CREDITS.md`)
-- Gestaltung von Community (Kommentare, Vorschläge) und Mobilnavigation bei mehr Menüpunkten (mit der jeweiligen Funktion)
+- Kommentare in der Community und Mobilnavigation bei mehr Menüpunkten (mit der jeweiligen Funktion)
 - Favoriten sind nur im Browser gespeichert, eine geräteübergreifende Speicherung (z. B. anonyme Supabase-Anmeldung) ist offen
 - Reenie Beanie ist eine Testschrift: bei Bedarf gegen eine besser lesbare Schrift tauschen
 - Impressum und Datenschutzerklärung vor der Veröffentlichung

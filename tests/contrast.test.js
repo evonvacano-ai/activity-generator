@@ -40,6 +40,8 @@ const PAARE = [
   ["text", "accent-rose", 4.5, "Text auf gewähltem Chip und Tag"],
   ["text", "highlight", 4.5, "Text auf aktiver Nav-Pille"],
   ["text-muted", "bg", 4.5, "Nebentext auf Seitenhintergrund"],
+  ["fehler", "surface", 4.5, "Fehlertext im Formular auf Weiß"],
+  ["fehler", "bg", 4.5, "Fehlertext im Formular auf Creme"],
   ["text-muted", "surface", 4.5, "Nebentext auf weißen Flächen"],
   ["text-muted", "surface-blue", 4.5, "Nebentext im Ergebnisbereich"],
   ["primary", "bg", 4.5, "Überschriften in Royalblau auf Seitenhintergrund"],

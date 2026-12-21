@@ -29,6 +29,7 @@
   --text-muted: #565656;       /* Nebentexte */
   --primary-hover: #1F2F96;    /* Button im Hover */
   --control-border: #6B79C4;   /* Rahmen von Bedienelementen (mind. 3 : 1) */
+  --fehler: #B3261E;           /* Fehlertexte und Fehlerrahmen im Formular */
 
   --font-script: "Reenie Beanie", "Brush Script MT", cursive;
   --font-text: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -672,4 +673,109 @@ select:hover { border-color: var(--primary); }
     transition: none !important;
   }
   .btn-primaer:hover { transform: none; }
+}
+
+/* ---------- Community ---------- */
+.community-seite { padding-top: 0; }
+.community-seite [hidden] { display: none !important; }
+.community-liste { margin-top: 96px; }
+.community-liste > .schrift-titel { margin: 0 0 32px; }
+
+.vorschlag { margin-bottom: 0; }
+.form-feld { display: flex; flex-direction: column; margin-bottom: 28px; }
+.form-feld label,
+.form-gruppe legend { display: block; margin-bottom: 10px; font-weight: 600; line-height: 1.3; }
+.form-gruppe legend { padding: 0; font-size: 1rem; font-family: var(--font-text); }
+.form-gruppe { margin-top: 0; margin-bottom: 28px; }
+.form-feld-schmal { max-width: 420px; }
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 24px;
+  border: 1.5px solid var(--control-border);
+  border-radius: 28px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 150ms ease;
+}
+textarea { min-height: 140px; resize: vertical; border-radius: 24px; line-height: 1.6; }
+input[type="text"]:hover,
+input[type="number"]:hover,
+textarea:hover { border-color: var(--primary); }
+input[type="text"]:focus-visible,
+input[type="number"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+[aria-invalid="true"] { border-color: var(--fehler); border-width: 2px; }
+
+.form-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+}
+.form-reihe-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+
+.feld-hinweis { margin: 8px 0 0; font-size: 0.9375rem; color: var(--text-muted); }
+.feld-fehler { margin: 8px 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--fehler); }
+.form-fehler-box {
+  margin-bottom: 28px;
+  padding: 14px 20px;
+  border: 2px solid var(--fehler);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--fehler);
+  font-weight: 600;
+}
+.datenschutz-hinweis { margin-top: 20px; max-width: 60ch; }
+
+.honig { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.vorschlag-erfolg {
+  padding: 8px 0 0;
+  text-align: center;
+}
+.vorschlag-erfolg:focus { outline: none; }
+.vorschlag-erfolg h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--primary);
+}
+.vorschlag-erfolg p { margin: 0 0 28px; }
+
+.community-etikett {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--highlight);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fav-text h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--primary);
+}
+
+@media (max-width: 859px) {
+  .form-reihe { grid-template-columns: minmax(0, 1fr); }
+  .form-reihe-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .community-liste { margin-top: 64px; }
+  .fav-text h3 { font-size: 2.75rem; }
+  .form-reihe-2 { grid-template-columns: minmax(0, 1fr); }
 }

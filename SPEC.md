@@ -33,3 +33,4 @@ Erwartetes Ergebnis: Die gelikte Aktivität wird in der Favoritenliste angezeigt
 Testfall 3 – Eigene Aktivitäten vorschlagen
 Nutzer*innen füllen das Formular zum Vorschlagen einer eigenen Aktivität aus und senden es ab.
 Erwartetes Ergebnis: Die Aktivität wird in der Datenbank gespeichert und die Nutzer*innen erhalten eine Bestätigung.
+Der Vorschlag ist zunächst unveröffentlicht. Nach der Freigabe erscheint er auf der Community-Seite und wird im Aktivitätsgenerator zu passenden Filtern vorgeschlagen.

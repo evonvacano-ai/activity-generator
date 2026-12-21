@@ -5,7 +5,7 @@ Personenanzahl, Budget pro Person, Dauer und Kategorien und bekommst eine zufäl
 Projektidee und Testfälle stehen in [SPEC.md](SPEC.md), Gestaltung in [DESIGN.md](DESIGN.md).
 
 **Stand:** Frontend mit Supabase-Anbindung für die Aktivitäten (nur Lesen). Solange in `js/config.js` keine Zugangsdaten stehen, nutzt die Seite die Beispielliste aus `js/data.js`.
-Favoriten ("Merken") werden im Browser gespeichert (`localStorage`), ohne Anmeldung, und auf der Seite `favoriten.html` angezeigt. Teilen, eigene Vorschläge und Kommentare folgen später (die Buttons und Menüpunkte sind schon sichtbar, aber deaktiviert).
+Favoriten ("Merken") werden im Browser gespeichert (`localStorage`), ohne Anmeldung, und auf der Seite `favoriten.html` angezeigt. Auf `community.html` können eigene Aktivitäten vorgeschlagen werden (anonym, erst nach Freigabe im Supabase-Dashboard sichtbar, dann auch im Generator). Teilen und Kommentare folgen später.
 
 ## Starten
 
@@ -40,14 +40,14 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html`, `favoriten.html`, `css/style.css` | Seiten und Gestaltung |
+| `index.html`, `favoriten.html`, `community.html`, `css/style.css` | Seiten und Gestaltung |
 | `js/data.js` | Beispiel-Aktivitäten (Fallback und Quelle für `supabase/seed.sql`) |
 | `js/config.js`, `js/api.js` | Supabase-Zugangsdaten und Laden der Aktivitäten |
 | `supabase/` | Datenbankschema und Beispieldaten (SQL) |
 | `js/filter.js` | Filter und Zufallsauswahl (ohne DOM, getestet) |
 | `js/format.js`, `js/favoriten.js` | Formatierung und Favoriten-Speicher (ohne DOM, getestet) |
 | `js/ui.js` | Gemeinsame Bausteine der Oberfläche (Icons, Foto, Zähler) |
-| `js/app.js`, `js/favoriten-seite.js` | Bedienung der Seiten Entdecken und Favoriten |
+| `js/app.js`, `js/favoriten-seite.js`, `js/community-seite.js` | Bedienung der Seiten Entdecken, Favoriten und Community |
 | `fonts/` | Reenie Beanie und DM Sans (selbst gehostet) |
 | `images/` | Fotos zu den Aktivitäten (Pexels) und `CREDITS.md` |
 | `tests/` | Automatische Tests |
@@ -56,7 +56,7 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 ## Ausblick (offene Entscheidungen)
 
 - **Likes und Favoriten ohne Registrierung:** anonyme Supabase-Anmeldung (echte User-ID pro Browser, absicherbar mit Row Level Security) oder nur `localStorage` (einfacher, aber nicht geräteübergreifend). Noch nicht entschieden.
-- **Eigene Vorschläge und Kommentare:** eigene Tabellen (z. B. `suggestions`, `comments`), Schreibrecht für den Browser nur mit Längenlimits. Vorschläge zuerst unveröffentlicht und erst nach Freigabe sichtbar.
+- **Eigene Vorschläge:** umgesetzt mit der Tabelle `suggestions` (`supabase/community.sql`, nach `schema.sql` ausführen). **Kommentare:** offen, geplant als Tabelle `comments` mit denselben Regeln.
 - **Bilder:** Aktuell steht in der Spalte `bild` nur ein Pfad (`images/…`), die Dateien liegen im Projekt. Bei vielen Aktivitäten oder Bildern von Nutzer*innen wäre Supabase Storage (öffentlicher Bucket, URL in `bild`) sinnvoll. Dann auch: Dateigröße und Typ begrenzen, Bilder vor dem Hochladen verkleinern, Rechte klären (bisher `images/CREDITS.md`).
 - **Viele Aktivitäten:** Bisher lädt `js/api.js` alle Zeilen auf einmal. Bei sehr großen Datenmengen sollte der Filter in der Datenbank laufen und nur die nötigen Spalten geladen werden.
 - **Veröffentlichung und Datenschutz:** Hosting der Seite, Impressum und Datenschutzerklärung (Supabase als Auftragsverarbeiter erwähnen).

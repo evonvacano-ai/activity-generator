@@ -50,6 +50,12 @@
     return tags;
   }
 
+  /** Kleines Etikett "Von der Community" (mit Anzeigename, falls angegeben); null bei normalen Aktivitäten. */
+  function communityEtikett(a) {
+    if (!a.community) return null;
+    return el("p", "community-etikett", a.anzeigename ? "Von der Community: " + a.anzeigename : "Von der Community");
+  }
+
   /** Foto der Aktivität; ohne Bild oder bei Ladefehler erscheint ein Emoji. */
   function baueFoto(a) {
     var foto = el("div", "foto");
@@ -88,6 +94,7 @@
     el: el,
     infoListe: infoListe,
     tagListe: tagListe,
+    communityEtikett: communityEtikett,
     baueFoto: baueFoto,
     zeigeFavoritenZahl: zeigeFavoritenZahl
   };

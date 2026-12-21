@@ -55,6 +55,8 @@
     var tags = Ui.tagListe(a);
     if (tags) text.appendChild(tags);
     text.appendChild(el("h2", null, a.titel));
+    var herkunft = Ui.communityEtikett(a);
+    if (herkunft) text.appendChild(herkunft);
     text.appendChild(Ui.infoListe(a));
     text.appendChild(el("p", "beschreibung", a.beschreibung));
     karte.appendChild(text);
@@ -108,7 +110,7 @@
   function lade() {
     liste.replaceChildren(el("p", "leer-text", "Favoriten werden geladen …"));
     var quelle = CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY
-      ? Api.ladeAktivitaeten(CONFIG)
+      ? Api.ladeAlleAktivitaeten(CONFIG)
       : Promise.resolve(window.ACTIVITIES || []);
     quelle.then(function (l) { alle = l; zeige(); }, zeigeFehler);
   }

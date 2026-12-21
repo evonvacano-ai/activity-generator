@@ -98,7 +98,7 @@
     btnGenerieren.disabled = true;
     zeigeLaden();
     var quelle = CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY
-      ? Api.ladeAktivitaeten(CONFIG)
+      ? Api.ladeAlleAktivitaeten(CONFIG)
       : Promise.resolve(window.ACTIVITIES || []); // Fallback, solange Supabase nicht eingerichtet ist
     quelle.then(function (liste) {
       AKTIVITAETEN = liste;
@@ -132,6 +132,8 @@
     var tags = Ui.tagListe(a);
     if (tags) text.appendChild(tags);
     text.appendChild(el("h2", null, a.titel));
+    var herkunft = Ui.communityEtikett(a);
+    if (herkunft) text.appendChild(herkunft);
     text.appendChild(Ui.infoListe(a));
     text.appendChild(el("p", "beschreibung", a.beschreibung));
 

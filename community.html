@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#E4EDFA">
+  <meta name="description" content="Schlage eigene Aktivitäten vor und entdecke die Ideen der Planless?-Community.">
+  <title>Planless? – Community</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23293DB8'/%3E%3Cpath d='M16 7l2.5 6.5L25 16l-6.5 2.5L16 25l-2.5-6.5L7 16l6.5-2.5z' fill='%23FFF0AD'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="kopf kopf-klein">
+    <div class="kopf-inner">
+      <nav class="nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="index.html" class="nav-pille">Entdecken</a></li>
+          <li><a href="favoriten.html" class="nav-pille">Favoriten<span class="nav-zahl" data-fav-count hidden></span><span class="sr-only" data-fav-count-sr></span></a></li>
+          <li><a href="community.html" class="nav-pille" aria-current="page">Community</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero">
+        <h1>Community</h1>
+        <p class="claim">Deine Idee, unser Abend.</p>
+        <p class="intro">Schlag eine eigene Aktivität vor. Nach einer kurzen Prüfung taucht sie hier und im Generator auf. Du brauchst dafür kein Konto.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="community-seite">
+      <section class="filter vorschlag" aria-labelledby="vorschlag-titel">
+        <h2 id="vorschlag-titel" class="schrift-titel">Hast du eine Idee?</h2>
+
+        <div id="vorschlag-erfolg" class="vorschlag-erfolg" role="status" tabindex="-1" hidden>
+          <h3>Danke für deinen Vorschlag!</h3>
+          <p>Wir schauen ihn uns an. Sobald er freigegeben ist, erscheint er hier und im Generator.</p>
+          <button type="button" class="btn btn-sekundaer" id="noch-einer">Noch einen Vorschlag</button>
+        </div>
+
+        <form id="vorschlag-form" autocomplete="off" novalidate>
+          <div id="vorschlag-fehler" class="form-fehler-box" role="alert" tabindex="-1" hidden></div>
+
+          <div class="form-feld">
+            <label for="v-titel">Titel</label>
+            <input type="text" id="v-titel" name="titel" maxlength="120" required aria-describedby="v-titel-fehler">
+            <p class="feld-fehler" id="v-titel-fehler" hidden></p>
+          </div>
+
+          <div class="form-feld">
+            <label for="v-beschreibung">Beschreibung</label>
+            <textarea id="v-beschreibung" name="beschreibung" rows="4" maxlength="1000" required aria-describedby="v-beschreibung-fehler v-beschreibung-zaehler"></textarea>
+            <p class="feld-hinweis" id="v-beschreibung-zaehler">0 / 1000 Zeichen</p>
+            <p class="feld-fehler" id="v-beschreibung-fehler" hidden></p>
+          </div>
+
+          <div class="form-reihe">
+            <div class="form-feld">
+              <label for="v-ort">Wo?</label>
+              <select id="v-ort" name="ort" required aria-describedby="v-ort-fehler">
+                <option value="" selected>Bitte wählen</option>
+                <option value="zuhause">Zuhause</option>
+                <option value="draussen">Draußen</option>
+                <option value="stadt">In der Stadt</option>
+              </select>
+              <p class="feld-fehler" id="v-ort-fehler" hidden></p>
+            </div>
+
+            <div class="form-feld">
+              <label for="v-dauer">Wie lange?</label>
+              <select id="v-dauer" name="dauerMin" required aria-describedby="v-dauer-fehler">
+                <option value="" selected>Bitte wählen</option>
+                <option value="30">30 min</option>
+                <option value="60">1 Std.</option>
+                <option value="90">1,5 Std.</option>
+                <option value="120">2 Std.</option>
+                <option value="180">3 Std.</option>
+                <option value="240">4 Std.</option>
+                <option value="360">Halber Tag</option>
+                <option value="600">Ganzer Tag</option>
+              </select>
+              <p class="feld-fehler" id="v-dauer-fehler" hidden></p>
+            </div>
+
+            <div class="form-feld">
+              <label for="v-kosten">Kosten pro Person (€)</label>
+              <input type="number" id="v-kosten" name="kosten" min="0" max="1000" step="0.5" inputmode="decimal" required aria-describedby="v-kosten-hinweis v-kosten-fehler">
+              <p class="feld-hinweis" id="v-kosten-hinweis">0 = kostenlos</p>
+              <p class="feld-fehler" id="v-kosten-fehler" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-reihe form-reihe-2">
+            <div class="form-feld">
+              <label for="v-pmin">Personen mindestens</label>
+              <input type="number" id="v-pmin" name="personenMin" min="1" max="100" step="1" inputmode="numeric" required aria-describedby="v-pmin-fehler">
+              <p class="feld-fehler" id="v-pmin-fehler" hidden></p>
+            </div>
+            <div class="form-feld">
+              <label for="v-pmax">Personen höchstens</label>
+              <input type="number" id="v-pmax" name="personenMax" min="1" max="100" step="1" inputmode="numeric" required aria-describedby="v-pmax-fehler">
+              <p class="feld-fehler" id="v-pmax-fehler" hidden></p>
+            </div>
+          </div>
+
+          <fieldset class="lust form-gruppe" aria-describedby="v-tageszeiten-fehler">
+            <legend>Zu welcher Tageszeit passt es? <span class="hinweis">(mindestens eine)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="tageszeiten" value="morgens"><span>Morgens</span></label>
+              <label class="chip"><input type="checkbox" name="tageszeiten" value="nachmittags"><span>Nachmittags</span></label>
+              <label class="chip"><input type="checkbox" name="tageszeiten" value="abends"><span>Abends</span></label>
+              <label class="chip"><input type="checkbox" name="tageszeiten" value="nachts"><span>Nachts</span></label>
+            </div>
+            <p class="feld-fehler" id="v-tageszeiten-fehler" hidden></p>
+          </fieldset>
+
+          <fieldset class="lust form-gruppe">
+            <legend>Worauf hat man Lust? <span class="hinweis">(optional, mehrere möglich)</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="kategorien" value="cozy"><span>Cozy</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="partytime"><span>Partytime</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="social"><span>Social</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="sporty"><span>Sporty</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="creative"><span>Creative</span></label>
+              <label class="chip"><input type="checkbox" name="kategorien" value="foodie"><span>Foodie</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form-feld form-feld-schmal">
+            <label for="v-name">Name <span class="hinweis">(optional, wird bei deinem Vorschlag angezeigt)</span></label>
+            <input type="text" id="v-name" name="anzeigename" maxlength="40" aria-describedby="v-name-fehler">
+            <p class="feld-fehler" id="v-name-fehler" hidden></p>
+          </div>
+
+          <!-- Honeypot gegen Spam-Bots: Menschen sehen und füllen dieses Feld nicht aus -->
+          <div class="honig" aria-hidden="true">
+            <label for="v-website">Website</label>
+            <input type="text" id="v-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="aktionen">
+            <button type="submit" class="btn btn-primaer" id="vorschlag-senden">Vorschlag senden</button>
+          </div>
+          <p class="feld-hinweis datenschutz-hinweis">Dein Vorschlag wird in unserer Datenbank gespeichert und erst nach einer Prüfung veröffentlicht. Bitte gib keine persönlichen Daten an.</p>
+        </form>
+      </section>
+
+      <section class="community-liste" aria-labelledby="liste-titel">
+        <h2 id="liste-titel" class="schrift-titel">Ideen der Community</h2>
+        <div id="community-liste" aria-live="polite">
+          <noscript><p class="leer-text">Für Planless? wird JavaScript benötigt.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <p>Erster Entwurf. Die Aktivitäten sind Beispiele.</p>
+      <p>Impressum und Datenschutz folgen vor der Veröffentlichung.</p>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/format.js"></script>
+  <script src="js/favoriten.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/community-seite.js"></script>
+</body>
+</html>
