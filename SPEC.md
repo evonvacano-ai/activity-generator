@@ -9,16 +9,16 @@ Die Webseite sollte möglichst unkompliziert funktionieren ohne Registrierung.
 Zielgruppe sind grundsätzlich alle Personen in Deutschland mit Internetzugang, die nach Inspiration für ihre Freizeitgestaltung suchen. Insbesondere richtet sich die Website an junge Erwachsene, Studierende, Freundesgruppen und Paare, die spontan etwas unternehmen möchten.
 4. Funktionen der Website
 - Aktivitätsgenerator mit verschiedenen Filtermöglichkeiten
-- Möglichkeit, Aktivitäten zu liken und in einer persönlichen Favoritenliste anzuzeigen
+- Möglichkeit, Aktivitäten zu merken ("liken") und in einer persönlichen Favoritenliste anzuzeigen (gespeichert nur im Browser, ohne Konto)
 - Möglichkeit, Aktivitäten mit Freund*innen zu teilen
 - Möglichkeit, eigene Aktivitäten vorzuschlagen
-- Möglichkeit, Aktivitäten zu kommentieren
+- Möglichkeit, Aktivitäten zu kommentieren (vorerst nicht umgesetzt, folgt später)
 
 5. Gespeicherte Daten
 - Aktivitäten mit Titel und Beschreibung
 - Eigenschaften der Aktivitäten (Budget, Personenanzahl, Tageszeit, Ort)
-- Likes der Aktivitäten
-- Kommentare zu Aktivitäten
+- Likes der Aktivitäten (vorerst nicht in der Datenbank: Favoriten liegen nur im Browser der Nutzer*innen)
+- Kommentare zu Aktivitäten (vorerst nicht umgesetzt, folgt später)
 - Von Nutzer*innen vorgeschlagene Aktivitäten
 
 6. Testfälle

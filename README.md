@@ -5,7 +5,7 @@ Personenanzahl, Budget pro Person, Dauer und Kategorien und bekommst eine zufäl
 Projektidee und Testfälle stehen in [SPEC.md](SPEC.md), Gestaltung in [DESIGN.md](DESIGN.md).
 
 **Stand:** Frontend mit Supabase-Anbindung für die Aktivitäten (nur Lesen). Solange in `js/config.js` keine Zugangsdaten stehen, nutzt die Seite die Beispielliste aus `js/data.js`.
-Favoriten ("Merken") werden im Browser gespeichert (`localStorage`), ohne Anmeldung, und auf der Seite `favoriten.html` angezeigt. Auf `community.html` können eigene Aktivitäten vorgeschlagen werden (anonym, erst nach Freigabe im Supabase-Dashboard sichtbar, dann auch im Generator). Teilen und Kommentare folgen später.
+Favoriten ("Merken") werden im Browser gespeichert (`localStorage`), ohne Anmeldung, und auf der Seite `favoriten.html` angezeigt. Auf `community.html` (Menüpunkt "Ideen einreichen") können eigene Aktivitäten vorgeschlagen werden (anonym, erst nach Freigabe im Supabase-Dashboard sichtbar, dann auch im Generator). Aktivitäten lassen sich per Link teilen (`index.html?a=ID`, Teilen-Menü des Geräts oder Link kopieren). Likes in der Datenbank und Kommentare sind vorerst nicht umgesetzt.
 
 ## Starten
 
@@ -34,7 +34,7 @@ Benötigt Node.js (ab Version 20), keine weiteren Pakete:
 node --test
 ```
 
-Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispieldaten samt Bildnachweisen und die Farbkontraste.
+Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Favoriten (Testfall 2), die Anbindung an Supabase samt Community-Vorschlägen, das Teilen (Links und Teilen-Ablauf), die Beispieldaten samt Bildnachweisen und die Farbkontraste.
 
 ## Aufbau
 
@@ -45,7 +45,7 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 | `js/config.js`, `js/api.js` | Supabase-Zugangsdaten und Laden der Aktivitäten |
 | `supabase/` | Datenbankschema und Beispieldaten (SQL) |
 | `js/filter.js` | Filter und Zufallsauswahl (ohne DOM, getestet) |
-| `js/format.js`, `js/favoriten.js` | Formatierung und Favoriten-Speicher (ohne DOM, getestet) |
+| `js/format.js`, `js/favoriten.js`, `js/teilen.js` | Formatierung, Favoriten-Speicher und Teilen-Links (ohne DOM, getestet) |
 | `js/ui.js` | Gemeinsame Bausteine der Oberfläche (Icons, Foto, Zähler) |
 | `js/app.js`, `js/favoriten-seite.js`, `js/community-seite.js` | Bedienung der Seiten Entdecken, Favoriten und Ideen einreichen (`community.html`) |
 | `fonts/` | Reenie Beanie und DM Sans (selbst gehostet) |
@@ -55,8 +55,8 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 
 ## Ausblick (offene Entscheidungen)
 
-- **Likes und Favoriten ohne Registrierung:** anonyme Supabase-Anmeldung (echte User-ID pro Browser, absicherbar mit Row Level Security) oder nur `localStorage` (einfacher, aber nicht geräteübergreifend). Noch nicht entschieden.
-- **Eigene Vorschläge:** umgesetzt mit der Tabelle `suggestions` (`supabase/community.sql`, nach `schema.sql` ausführen). **Kommentare:** offen, geplant als Tabelle `comments` mit denselben Regeln.
+- **Likes und Favoriten ohne Registrierung:** vorerst entschieden: nur `localStorage` (einfach, ohne Konto, aber nicht geräteübergreifend, auf der Favoritenseite steht ein Hinweis). Likes als Zähler in der Datenbank (anonyme Supabase-Anmeldung mit Row Level Security) wären später möglich.
+- **Eigene Vorschläge:** umgesetzt mit der Tabelle `suggestions` (`supabase/community.sql`, nach `schema.sql` ausführen). **Kommentare:** vorerst nicht umgesetzt, später möglich als Tabelle `comments` mit denselben Regeln.
 - **Bilder:** Aktuell steht in der Spalte `bild` nur ein Pfad (`images/…`), die Dateien liegen im Projekt. Bei vielen Aktivitäten oder Bildern von Nutzer*innen wäre Supabase Storage (öffentlicher Bucket, URL in `bild`) sinnvoll. Dann auch: Dateigröße und Typ begrenzen, Bilder vor dem Hochladen verkleinern, Rechte klären (bisher `images/CREDITS.md`).
 - **Viele Aktivitäten:** Bisher lädt `js/api.js` alle Zeilen auf einmal. Bei sehr großen Datenmengen sollte der Filter in der Datenbank laufen und nur die nötigen Spalten geladen werden.
 - **Veröffentlichung und Datenschutz:** Hosting der Seite, Impressum und Datenschutzerklärung (Supabase als Auftragsverarbeiter erwähnen).
