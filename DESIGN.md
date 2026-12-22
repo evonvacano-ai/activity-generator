@@ -32,7 +32,7 @@ Enthalten:
 - **Teilen:** Button "Teilen" im Ergebnis. Auf dem Handy öffnet er das Teilen-Menü des Geräts, sonst kopiert er Text und Link in die Zwischenablage (Rückmeldung "Link kopiert" im Button). Der Link zeigt auf genau eine Aktivität (`index.html?a=ID`). Wer ihn öffnet, sieht die Aktivität mit dem Hinweis "Jemand hat dir diese Idee geschickt." und dem Button "Eigene Idee finden". Text: "Wie wäre es mit: <Titel>? Planless hat's vorgeschlagen."
 
 Noch nicht enthalten (später, laut SPEC.md): Kommentare.
-Datenschutzerklärung und Impressum sind vorerst bewusst nicht Teil der Seite (Entscheidung der Entwicklerin). Ein Entwurf der Datenschutzerklärung liegt nur lokal außerhalb des Repositorys.
+Datenschutz: `datenschutz.html` (gleicher Kopfbereich wie die anderen Seiten, lesbarer Textblock mit neun Abschnitten), verlinkt im Fußbereich aller Seiten und im Hinweis unter dem Vorschlagsformular. Ein Impressum gibt es vorerst bewusst nicht.
 
 Datenbasis: Tabelle `activities` in Supabase (Lesen). Ohne Zugangsdaten in `js/config.js` dient die Beispielliste `js/data.js` als Rückfall.
 Community: Tabelle `suggestions` in Supabase. Der Browser darf Vorschläge nur einreichen (immer unveröffentlicht) und nur freigegebene lesen. Freigabe von Hand im Supabase-Dashboard (Spalte `freigegeben`).
@@ -90,7 +90,7 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über
 3. **Ergebnisbereich** (erst nach dem Klick sichtbar), hellblaue Fläche:
    - links das Polaroid, rechts Kategorie-Tags, Titel, Info-Zeile, Beschreibung, "Merken" (Schalter) und "Teilen"
    - unten Trennlinie, "Andere Idee", "Filter zurücksetzen" und Hinweis "N passende Aktivitäten"
-4. **Fußbereich:** Hinweis zum Entwurf
+4. **Fußbereich:** Hinweis zum Entwurf und Link "Datenschutz"
 
 ### Favoritenseite
 
@@ -151,6 +151,6 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über
 - Kommentare in der Community und Mobilnavigation bei mehr Menüpunkten (mit der jeweiligen Funktion)
 - Favoriten sind nur im Browser gespeichert, eine geräteübergreifende Speicherung (z. B. anonyme Supabase-Anmeldung) ist offen
 - Reenie Beanie ist eine Testschrift: bei Bedarf gegen eine besser lesbare Schrift tauschen
-- Datenschutzerklärung und Impressum (vorerst weggelassen, vor einer öffentlichen Nutzung nachholen und rechtlich prüfen lassen)
+- Datenschutzerklärung und Impressum rechtlich prüfen lassen (Datenschutzerklärung ist vorhanden, Impressum bewusst vorerst nicht)
 - Entscheidung, ob die handgezeichneten Pfeile über dem Hauptbutton aus dem Mockup noch ergänzt werden (bisher weggelassen, um Platz über dem Seitenumbruch zu sparen)
 - Dunkelmodus (bei Bedarf später)

@@ -44,7 +44,7 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Favorite
 
 | Pfad | Inhalt |
 |---|---|
-| `index.html`, `favoriten.html`, `community.html`, `css/style.css` | Seiten und Gestaltung |
+| `index.html`, `favoriten.html`, `community.html`, `datenschutz.html`, `css/style.css` | Seiten und Gestaltung |
 | `js/data.js` | Beispiel-Aktivitäten (Fallback und Quelle für `supabase/seed.sql`) |
 | `js/config.js`, `js/api.js` | Supabase-Zugangsdaten und Laden der Aktivitäten |
 | `supabase/` | Datenbankschema und Beispieldaten (SQL) |
@@ -63,4 +63,4 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Favorite
 - **Eigene Vorschläge:** umgesetzt mit der Tabelle `suggestions` (`supabase/community.sql`, nach `schema.sql` ausführen). **Kommentare:** vorerst nicht umgesetzt, später möglich als Tabelle `comments` mit denselben Regeln.
 - **Bilder:** Aktuell steht in der Spalte `bild` nur ein Pfad (`images/…`), die Dateien liegen im Projekt. Bei vielen Aktivitäten oder Bildern von Nutzer*innen wäre Supabase Storage (öffentlicher Bucket, URL in `bild`) sinnvoll. Dann auch: Dateigröße und Typ begrenzen, Bilder vor dem Hochladen verkleinern, Rechte klären (bisher `images/CREDITS.md`).
 - **Viele Aktivitäten:** Bisher lädt `js/api.js` alle Zeilen auf einmal. Bei sehr großen Datenmengen sollte der Filter in der Datenbank laufen und nur die nötigen Spalten geladen werden.
-- **Veröffentlichung, Datenschutz und Impressum:** Hosting der Seite (z. B. GitHub Pages). Datenschutzerklärung und Impressum sind vorerst bewusst nicht Teil der Seite. Eine öffentlich erreichbare Seite mit Datenbank und Vorschlagsformular braucht in der Regel eine Datenschutzerklärung (Supabase und GitHub Pages erwähnen, Anschrift der verantwortlichen Person klären); das ist vor einer öffentlichen Nutzung nachzuholen und rechtlich prüfen zu lassen. Ein Entwurf liegt nur lokal außerhalb des Repositorys.
+- **Veröffentlichung, Datenschutz und Impressum:** Die Seite liegt auf GitHub Pages (https://evonvacano-ai.github.io/activity-generator/). Die Datenschutzerklärung steht in `datenschutz.html` (verantwortlich: Name und E-Mail, ohne Anschrift; Einschätzung der Übermittlung in die USA nicht rechtlich geprüft). Ein Impressum gibt es vorerst bewusst nicht, ob es nötig ist, hängt davon ab, ob das Angebot als geschäftsmäßig gilt. Beides rechtlich prüfen lassen, wenn die Seite breiter genutzt wird.
