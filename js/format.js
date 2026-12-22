@@ -15,7 +15,8 @@
   };
   var ORT_NAMEN = { zuhause: "Zuhause", draussen: "Draußen", stadt: "In der Stadt" };
 
-  // Ersatz für das Foto, wenn zu einer Aktivität (noch) kein Bild vorhanden ist
+  // Ersatz für das Foto, wenn zu einer Aktivität (noch) kein Bild vorhanden ist: erst das eigene Emoji der Aktivität,
+  // fehlt es (z. B. bei Community-Vorschlägen), das Emoji der ersten Kategorie
   var KATEGORIE_EMOJI = {
     cozy: "🛋️", partytime: "🪩", social: "🎲", sporty: "🚴", creative: "🎨", foodie: "🍝"
   };
@@ -39,6 +40,7 @@
   }
 
   function emojiFuer(aktivitaet) {
+    if (aktivitaet.emoji) return aktivitaet.emoji; // eigenes, zur Aktivität passendes Emoji
     return KATEGORIE_EMOJI[aktivitaet.kategorien[0]] || STANDARD_EMOJI;
   }
 

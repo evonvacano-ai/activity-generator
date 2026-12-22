@@ -26,6 +26,10 @@ und dann http://localhost:8000 öffnen. Schriften liegen in `fonts/`; externe An
 
 Der Browser darf Aktivitäten nur lesen (Row Level Security, siehe `schema.sql`).
 
+**Aktivitäten ergänzen oder ändern:** Neue Einträge zuerst in `js/data.js` anlegen (mit passendem `emoji`) und `supabase/seed.sql` daraus neu erzeugen. Dann im SQL Editor erst `schema.sql` (legt bei bestehenden Datenbanken die Spalten `emoji` und `jahreszeiten` an), bei Bedarf `community.sql` (Spalte `jahreszeiten` bei den Vorschlägen) und danach `seed.sql` ausführen. Beides lässt sich gefahrlos wiederholen.
+
+**Jahreszeiten:** Jede Aktivität hat `jahreszeiten` (`fruehling`, `sommer`, `herbst`, `winter`). Die Seite schlägt automatisch nur Aktivitäten vor, die zur aktuellen Jahreszeit passen (meteorologisch: März bis Mai Frühling, Juni bis August Sommer, September bis November Herbst, sonst Winter). Fehlt die Angabe, gilt eine Aktivität ganzjährig, das gilt auch für neue Community-Vorschläge (Einschränken von Hand im Supabase-Dashboard). Favoriten und geteilte Links zeigen die Aktivität unabhängig von der Jahreszeit. Ohne Foto erscheint auf dem Polaroid das `emoji` der Aktivität, fehlt es (z. B. bei Community-Vorschlägen), das Emoji der ersten Kategorie.
+
 ## Tests
 
 Benötigt Node.js (ab Version 20), keine weiteren Pakete:

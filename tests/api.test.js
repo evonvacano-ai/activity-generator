@@ -17,9 +17,12 @@ test("mapZeile: snake_case wird zu den Feldern der Oberfläche, kosten wird Zahl
   const a = Api.mapZeile(ZEILE);
   assert.deepEqual(a, {
     id: "a01", titel: "T", beschreibung: "B", tageszeiten: ["abends"], personenMin: 2, personenMax: 4,
-    kosten: 7.5, ort: "zuhause", dauerMin: 90, kategorien: ["cozy"], bild: undefined
+    kosten: 7.5, ort: "zuhause", dauerMin: 90, kategorien: ["cozy"], bild: undefined, emoji: undefined, jahreszeiten: undefined
   });
   assert.equal(Api.mapZeile({ ...ZEILE, bild: "images/a01.jpg" }).bild, "images/a01.jpg");
+  assert.equal(Api.mapZeile({ ...ZEILE, emoji: "🍿" }).emoji, "🍿");
+  assert.deepEqual(Api.mapZeile({ ...ZEILE, jahreszeiten: ["sommer"] }).jahreszeiten, ["sommer"]);
+  assert.equal(Api.mapZeile({ ...ZEILE, jahreszeiten: [] }).jahreszeiten, undefined); // leer = ganzjährig
 });
 
 test("ladeAktivitaeten: ruft die REST-URL mit Schlüssel auf und mappt die Zeilen", async () => {
@@ -45,6 +48,19 @@ test("ladeAktivitaeten: Fehler bei fehlender Konfiguration, HTTP-Fehler und fals
 test("seed.sql enthält alle Beispiel-Aktivitäten aus js/data.js", () => {
   const sql = fs.readFileSync(path.join(__dirname, "../supabase/seed.sql"), "utf8");
   for (const a of ACTIVITIES) assert.ok(sql.includes(`('${a.id}',`), `${a.id} fehlt im Seed`);
+});
+
+test("seed.sql und schema.sql kennen die Spalte emoji, jede Aktivität hat ein Emoji im Seed", () => {
+  const sql = fs.readFileSync(path.join(__dirname, "../supabase/seed.sql"), "utf8");
+  const schema = fs.readFileSync(path.join(__dirname, "../supabase/schema.sql"), "utf8");
+  assert.ok(/kategorien, bild, emoji, jahreszeiten\)/.test(sql), "emoji/jahreszeiten fehlen in der Spaltenliste des Seeds");
+  assert.ok(/emoji=excluded\.emoji, jahreszeiten=excluded\.jahreszeiten/.test(sql), "emoji/jahreszeiten werden bei erneutem Ausführen nicht aktualisiert");
+  assert.ok(/add column if not exists emoji/.test(schema), "Migration für bestehende Datenbanken fehlt");
+  assert.ok(/add column if not exists jahreszeiten/.test(schema), "Migration der Jahreszeiten fehlt");
+  const community = fs.readFileSync(path.join(__dirname, "../supabase/community.sql"), "utf8");
+  assert.ok(/add column if not exists jahreszeiten/.test(community), "suggestions: Spalte jahreszeiten fehlt");
+  assert.ok(!/grant insert \([^)]*jahreszeiten/.test(community), "Browser darf jahreszeiten nicht schreiben");
+  for (const a of ACTIVITIES) assert.ok(sql.includes(`'${a.emoji}', array[`), `${a.id}: Emoji fehlt im Seed`);
 });
 
 // ---------- Community ----------

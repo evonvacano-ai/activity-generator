@@ -22,7 +22,9 @@
       ort: z.ort,
       dauerMin: z.dauer_min,
       kategorien: z.kategorien || [],
-      bild: z.bild || undefined
+      bild: z.bild || undefined,
+      emoji: z.emoji || undefined,
+      jahreszeiten: z.jahreszeiten && z.jahreszeiten.length ? z.jahreszeiten : undefined // fehlt = ganzjährig
     };
   }
 

@@ -16,7 +16,7 @@ Zielgruppe sind grundsätzlich alle Personen in Deutschland mit Internetzugang, 
 
 5. Gespeicherte Daten
 - Aktivitäten mit Titel und Beschreibung
-- Eigenschaften der Aktivitäten (Budget, Personenanzahl, Tageszeit, Ort)
+- Eigenschaften der Aktivitäten (Budget, Personenanzahl, Tageszeit, Ort, Jahreszeit)
 - Likes der Aktivitäten (vorerst nicht in der Datenbank: Favoriten liegen nur im Browser der Nutzer*innen)
 - Kommentare zu Aktivitäten (vorerst nicht umgesetzt, folgt später)
 - Von Nutzer*innen vorgeschlagene Aktivitäten

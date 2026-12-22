@@ -32,7 +32,8 @@
       budget: budget === null || budget === "" ? null : Number(budget),
       ort: wert("ort"),
       dauer: wert("dauer"),
-      kategorien: daten.getAll("kategorien")
+      kategorien: daten.getAll("kategorien"),
+      jahreszeit: Filter.aktuelleJahreszeit(new Date()) // nur Ideen, die zur aktuellen Jahreszeit passen
     };
   }
 

@@ -28,6 +28,7 @@ Enthalten:
 - **Favoritenseite** (`favoriten.html`): Karten der gemerkten Aktivitäten, Entfernen mit "Rückgängig", leerer Zustand
 - **Seite "Ideen einreichen"** (`community.html`, früher "Community"): Vorschlagsformular (Titel, Beschreibung, Ort, Dauer, Kosten, Personen, Tageszeit, Kategorien, optionaler Name) in der weißen Karte über dem Kopfbereich, darunter die freigegebenen Vorschläge als Karten wie bei den Favoriten. Fehler stehen direkt am Feld (Rot, mit Text), nach dem Absenden erscheint eine Bestätigung. Freigegebene Vorschläge erscheinen auch im Generator mit dem Etikett "Von der Community"
 
+- **Jahreszeit:** Kein eigener Filter. Der Generator schlägt automatisch nur Aktivitäten vor, die zur aktuellen Jahreszeit passen (Datum des Geräts). Favoriten und geteilte Links ignorieren die Jahreszeit.
 - **Teilen:** Button "Teilen" im Ergebnis. Auf dem Handy öffnet er das Teilen-Menü des Geräts, sonst kopiert er Text und Link in die Zwischenablage (Rückmeldung "Link kopiert" im Button). Der Link zeigt auf genau eine Aktivität (`index.html?a=ID`). Wer ihn öffnet, sieht die Aktivität mit dem Hinweis "Jemand hat dir diese Idee geschickt." und dem Button "Eigene Idee finden". Text: "Wie wäre es mit: <Titel>? Planless hat's vorgeschlagen."
 
 Noch nicht enthalten (später, laut SPEC.md): Kommentare.

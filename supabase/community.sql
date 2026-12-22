@@ -23,6 +23,13 @@ create table if not exists public.suggestions (
   created_at    timestamptz not null default now()
 );
 
+-- Jahreszeiten: Neue Vorschläge gelten ganzjährig. Beim Freigeben kann man sie im Dashboard von Hand einschränken
+-- (Spalte "jahreszeiten", z. B. {sommer}). Der Browser darf die Spalte nicht schreiben (siehe grant unten).
+alter table public.suggestions add column if not exists jahreszeiten text[] not null
+  default array['fruehling','sommer','herbst','winter']::text[]
+  check (cardinality(jahreszeiten) > 0
+         and jahreszeiten <@ array['fruehling','sommer','herbst','winter']::text[]);
+
 alter table public.suggestions enable row level security;
 
 -- Einfügen: erlaubt, aber nie als freigegeben.

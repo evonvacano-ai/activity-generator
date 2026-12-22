@@ -87,4 +87,6 @@ test("Format: jede Aktivität hat einen Ort-Namen und ein Ersatz-Emoji", () => {
     assert.ok(Fmt.emojiFuer(a), `${a.id}: Emoji fehlt`);
   }
   assert.equal(Fmt.emojiFuer({ kategorien: [] }), "✨");
+  assert.equal(Fmt.emojiFuer({ kategorien: ["cozy"], emoji: "🌌" }), "🌌"); // eigenes Emoji hat Vorrang
+  assert.equal(Fmt.emojiFuer({ kategorien: ["cozy"] }), "🛋️"); // sonst das der ersten Kategorie
 });

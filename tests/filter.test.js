@@ -161,3 +161,86 @@ test("pickRandom: Zufallswert 0.999… führt nicht aus der Liste heraus", () =>
   assert.equal(F.pickRandom(l, null, () => 1).id, "b");
   assert.equal(F.pickRandom(l, null, () => 0).id, "a");
 });
+
+test("Daten: jede Aktivität hat ein eigenes Emoji, und die Filter haben keine leeren Zweierkombinationen", () => {
+  for (const a of ACTIVITIES) assert.ok(a.emoji && a.emoji.length <= 16, `${a.id}: Emoji fehlt`);
+  const optionen = {
+    tageszeit: F.TAGESZEITEN,
+    ort: F.ORTE,
+    personen: Object.keys(F.PERSONEN_BEREICHE),
+    dauer: Object.keys(F.DAUER_BEREICHE),
+    budget: [0, 10, 25, 50]
+  };
+  const felder = Object.keys(optionen);
+  for (let i = 0; i < felder.length; i++) {
+    for (let j = i + 1; j < felder.length; j++) {
+      for (const x of optionen[felder[i]]) {
+        for (const y of optionen[felder[j]]) {
+          const n = F.filterActivities(ACTIVITIES, { [felder[i]]: x, [felder[j]]: y }).length;
+          assert.ok(n > 0, `keine Aktivität für ${felder[i]}=${x} und ${felder[j]}=${y}`);
+        }
+      }
+    }
+  }
+});
+
+test("Jahreszeit: Datum ergibt die meteorologische Jahreszeit", () => {
+  const z = (monat) => F.aktuelleJahreszeit(new Date(2026, monat, 15));
+  assert.deepEqual([0, 1, 2, 4, 5, 7, 8, 10, 11].map(z),
+    ["winter", "winter", "fruehling", "fruehling", "sommer", "sommer", "herbst", "herbst", "winter"]);
+  assert.equal(F.aktuelleJahreszeit(new Date(2026, 11, 22)), "winter");
+  assert.ok(["fruehling", "sommer", "herbst", "winter"].includes(F.aktuelleJahreszeit()));
+});
+
+test("Jahreszeit: Filter schließt unpassende aus, ohne Angabe gilt eine Aktivität ganzjährig", () => {
+  const liste = [
+    akt("sommer", { jahreszeiten: ["sommer"] }),
+    akt("winter", { jahreszeiten: ["herbst", "winter"] }),
+    akt("immer"),
+    akt("leer", { jahreszeiten: [] })
+  ];
+  const ids = (j) => F.filterActivities(liste, { jahreszeit: j }).map((a) => a.id);
+  assert.deepEqual(ids("winter"), ["winter", "immer", "leer"]);
+  assert.deepEqual(ids("sommer"), ["sommer", "immer", "leer"]);
+  assert.deepEqual(ids("fruehling"), ["immer", "leer"]);
+  assert.equal(F.filterActivities(liste, {}).length, 4); // ohne Jahreszeit kein Filter
+});
+
+test("Daten: Jahreszeiten sind gültig, und in jeder Jahreszeit hat jeder einzelne Filterwert Treffer", () => {
+  for (const a of ACTIVITIES) {
+    if (a.jahreszeiten === undefined) continue;
+    assert.ok(a.jahreszeiten.length > 0 && a.jahreszeiten.every((j) => F.JAHRESZEITEN.includes(j)), `${a.id}: Jahreszeiten`);
+  }
+  for (const j of F.JAHRESZEITEN) {
+    const n = (s) => F.filterActivities(ACTIVITIES, { jahreszeit: j, ...s }).length;
+    for (const t of F.TAGESZEITEN) assert.ok(n({ tageszeit: t }) > 0, `${j}: ${t}`);
+    for (const o of F.ORTE) assert.ok(n({ ort: o }) > 0, `${j}: ${o}`);
+    for (const p of Object.keys(F.PERSONEN_BEREICHE)) assert.ok(n({ personen: p }) > 0, `${j}: ${p}`);
+    for (const d of Object.keys(F.DAUER_BEREICHE)) assert.ok(n({ dauer: d }) > 0, `${j}: ${d}`);
+    for (const b of [0, 10, 25, 50]) assert.ok(n({ budget: b }) > 0, `${j}: ${b} €`);
+    for (const k of F.KATEGORIEN) assert.ok(n({ kategorien: [k] }) > 0, `${j}: ${k}`);
+  }
+});
+
+test("Daten: in keiner Jahreszeit ist eine Zweierkombination der Filter leer", () => {
+  const optionen = {
+    tageszeit: F.TAGESZEITEN,
+    ort: F.ORTE,
+    personen: Object.keys(F.PERSONEN_BEREICHE),
+    dauer: Object.keys(F.DAUER_BEREICHE),
+    budget: [0, 10, 25, 50]
+  };
+  const felder = Object.keys(optionen);
+  for (const j of F.JAHRESZEITEN) {
+    for (let i = 0; i < felder.length; i++) {
+      for (let k = i + 1; k < felder.length; k++) {
+        for (const x of optionen[felder[i]]) {
+          for (const y of optionen[felder[k]]) {
+            const n = F.filterActivities(ACTIVITIES, { jahreszeit: j, [felder[i]]: x, [felder[k]]: y }).length;
+            assert.ok(n > 0, `${j}: keine Aktivität für ${felder[i]}=${x} und ${felder[k]}=${y}`);
+          }
+        }
+      }
+    }
+  }
+});

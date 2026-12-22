@@ -17,8 +17,21 @@ create table if not exists public.activities (
   kategorien    text[] not null default '{}' check (
                   kategorien <@ array['cozy','partytime','social','sporty','creative','foodie']::text[]),
   bild          text,
+  emoji         text check (emoji is null or char_length(emoji) between 1 and 16),
+  jahreszeiten  text[] not null default array['fruehling','sommer','herbst','winter']::text[] check (
+                  cardinality(jahreszeiten) > 0
+                  and jahreszeiten <@ array['fruehling','sommer','herbst','winter']::text[]),
   created_at    timestamptz not null default now()
 );
+
+-- Für Datenbanken, die vor den Spalten "emoji" und "jahreszeiten" angelegt wurden (bei neuen Datenbanken passiert nichts):
+alter table public.activities add column if not exists emoji text
+  check (emoji is null or char_length(emoji) between 1 and 16);
+
+alter table public.activities add column if not exists jahreszeiten text[] not null
+  default array['fruehling','sommer','herbst','winter']::text[]
+  check (cardinality(jahreszeiten) > 0
+         and jahreszeiten <@ array['fruehling','sommer','herbst','winter']::text[]);
 
 -- Row Level Security: Der Browser darf Aktivitäten nur LESEN.
 alter table public.activities enable row level security;
