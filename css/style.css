@@ -687,6 +687,8 @@ select:hover { border-color: var(--primary); }
 .form-gruppe legend { display: block; margin-bottom: 10px; font-weight: 600; line-height: 1.3; }
 .form-gruppe legend { padding: 0; font-size: 1rem; font-family: var(--font-text); }
 .form-gruppe { margin-top: 0; margin-bottom: 28px; }
+.pflicht { color: var(--fehler); font-weight: 700; }
+.pflicht-legende { margin: 0 0 24px; font-size: 0.9375rem; color: var(--text-muted); }
 .form-feld-schmal { max-width: 420px; }
 
 input[type="text"],
