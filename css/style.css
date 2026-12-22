@@ -461,6 +461,7 @@ select:hover { border-color: var(--primary); }
 }
 .btn-leise svg { width: 24px; height: 24px; }
 .btn-leise:disabled { color: var(--text-muted); cursor: default; }
+.geteilt-hinweis { margin: 0 0 20px; font-weight: 600; color: var(--primary); }
 
 .unten {
   display: flex;

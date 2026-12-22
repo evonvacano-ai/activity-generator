@@ -6,6 +6,7 @@
   var Fmt = window.ActivityFormat;
   var Ui = window.ActivityUi;
   var Api = window.ActivityApi;
+  var Share = window.ActivityShare;
   var el = Ui.el;
   var CONFIG = window.PLANLESS_CONFIG || {};
   var favoriten = window.ActivityFavs.create(window.ActivityFavs.browserSpeicher());
@@ -55,14 +56,26 @@
     return b;
   }
 
-  function teilenButton() {
+  /** "Teilen"-Button: Teilen-Menü des Geräts oder Link kopieren; die Rückmeldung steht kurz im Button. */
+  function teilenButton(a) {
     var b = el("button", "btn btn-leise");
     b.type = "button";
-    b.disabled = true; // folgt mit der Teilen-Funktion
-    b.title = "Kommt bald";
+    var beschriftung = el("span", null, "Teilen");
     b.insertAdjacentHTML("beforeend", Ui.ICONS.teilen);
-    b.appendChild(el("span", null, "Teilen"));
-    b.appendChild(el("span", "sr-only", " (kommt bald)"));
+    b.appendChild(beschriftung);
+    var timer = null;
+    b.addEventListener("click", function () {
+      Share.teile(a, {
+        navigator: window.navigator,
+        seitenAdresse: window.location.href,
+        promptFn: function (text, wert) { window.prompt(text, wert); }
+      }).then(function (ergebnis) {
+        if (ergebnis !== "kopiert") return;
+        beschriftung.textContent = "Link kopiert";
+        clearTimeout(timer);
+        timer = setTimeout(function () { beschriftung.textContent = "Teilen"; }, 2500);
+      });
+    });
     return b;
   }
 
@@ -104,7 +117,33 @@
       AKTIVITAETEN = liste;
       btnGenerieren.disabled = false;
       leereAusgabe();
+      zeigeGeteilteAktivitaet();
     }, zeigeLadefehler);
+  }
+
+  /** Entfernt "?a=…" aus der Adresse, damit ein Neuladen nicht wieder die geteilte Aktivität zeigt. */
+  function entferneLinkParameter() {
+    try {
+      window.history.replaceState(null, "", window.location.pathname);
+    } catch (e) { /* ohne History-API bleibt die Adresse stehen */ }
+  }
+
+  /** Wurde die Seite über einen geteilten Link geöffnet (?a=…), wird genau diese Aktivität gezeigt. */
+  function zeigeGeteilteAktivitaet() {
+    var id = Share.leseId(window.location.search);
+    if (id === null) return;
+    var treffer = AKTIVITAETEN.filter(function (x) { return String(x.id) === id; })[0];
+    if (!treffer) {
+      var karte = el("div", "leer-karte");
+      karte.appendChild(el("h2", null, "Diese Idee gibt es nicht mehr"));
+      karte.appendChild(el("p", null, "Der Link passt zu keiner Aktivität. Such dir doch selbst eine aus."));
+      ausgabe.replaceChildren(karte);
+      entferneLinkParameter();
+      return;
+    }
+    letzteId = treffer.id;
+    zeigeAktivitaet(treffer, 1, false, true);
+    scrolleInsBild();
   }
 
   function zeigeLeer(mitFokus) {
@@ -118,8 +157,9 @@
     ersetzeInhalt(karte, mitFokus ? "button" : null);
   }
 
-  function zeigeAktivitaet(a, anzahlTreffer, mitFokus) {
+  function zeigeAktivitaet(a, anzahlTreffer, mitFokus, geteilt) {
     var karte = el("article", "ergebnis-karte");
+    if (geteilt) karte.appendChild(el("p", "geteilt-hinweis", "Jemand hat dir diese Idee geschickt."));
     var inhalt = el("div", "ergebnis-inhalt");
 
     // Polaroid mit Foto (oder Emoji) und Ort als Bildunterschrift
@@ -139,10 +179,27 @@
 
     var leiste = el("div", "karten-leiste");
     leiste.appendChild(merkenButton(a));
-    leiste.appendChild(teilenButton());
+    leiste.appendChild(teilenButton(a));
     text.appendChild(leiste);
     inhalt.appendChild(text);
     karte.appendChild(inhalt);
+
+    if (geteilt) {
+      var eigene = el("div", "unten");
+      var eigeneIdee = el("button", "btn btn-sekundaer", "Eigene Idee finden");
+      eigeneIdee.type = "button";
+      eigeneIdee.addEventListener("click", function () {
+        entferneLinkParameter();
+        leereAusgabe();
+        letzteId = null;
+        form.scrollIntoView({ block: "start" });
+        btnGenerieren.focus();
+      });
+      eigene.appendChild(eigeneIdee);
+      karte.appendChild(eigene);
+      ersetzeInhalt(karte, null);
+      return;
+    }
 
     var unten = el("div", "unten");
     var reihe = el("div", "unten-reihe");
