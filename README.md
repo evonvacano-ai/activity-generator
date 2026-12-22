@@ -47,7 +47,7 @@ Geprüft werden die Filterlogik (u. a. Testfall 1 aus der SPEC.md), die Beispiel
 | `js/filter.js` | Filter und Zufallsauswahl (ohne DOM, getestet) |
 | `js/format.js`, `js/favoriten.js` | Formatierung und Favoriten-Speicher (ohne DOM, getestet) |
 | `js/ui.js` | Gemeinsame Bausteine der Oberfläche (Icons, Foto, Zähler) |
-| `js/app.js`, `js/favoriten-seite.js`, `js/community-seite.js` | Bedienung der Seiten Entdecken, Favoriten und Community |
+| `js/app.js`, `js/favoriten-seite.js`, `js/community-seite.js` | Bedienung der Seiten Entdecken, Favoriten und Ideen einreichen (`community.html`) |
 | `fonts/` | Reenie Beanie und DM Sans (selbst gehostet) |
 | `images/` | Fotos zu den Aktivitäten (Pexels) und `CREDITS.md` |
 | `tests/` | Automatische Tests |
