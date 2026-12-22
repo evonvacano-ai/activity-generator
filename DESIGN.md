@@ -80,7 +80,7 @@ Farben sind als CSS-Variablen in `css/style.css` definiert. Die ersten sechs sta
 Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über die **volle Breite**, Texte sind linksbündig an der Inhaltsspalte ausgerichtet. Großzügige Abstände: zwischen den Hauptabschnitten 72 px, zwischen Feldern 28–32 px, Innenabstand der Karten 56 px. Aufbau von oben nach unten:
 
 1. **Kopfbereich** (volle Breite, hellblau, unten abgerundet, gelber Glow hinter der Überschrift; auf allen drei Seiten gleich hoch, mit gleich großer Überschrift an derselben Stelle):
-   - **Navigation** rechts oben: drei Pillen (aktive Seite in Buttergelb, Favoriten mit Zähler, Community gestrichelt und ausgegraut)
+   - **Navigation** rechts oben: drei Pillen (aktive Seite in Buttergelb, Favoriten mit Zähler, Ideen einreichen)
    - Logo "Planless?" in Schreibschrift, Claim "Less scrolling. More living.", Einleitungssatz
 2. **Filterbereich** als weiße Karte, die 88 px in den Kopfbereich hineinragt:
    - Überschrift "What's the vibe?"
@@ -90,11 +90,11 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über
 3. **Ergebnisbereich** (erst nach dem Klick sichtbar), hellblaue Fläche:
    - links das Polaroid, rechts Kategorie-Tags, Titel, Info-Zeile, Beschreibung, "Merken" (Schalter) und "Teilen"
    - unten Trennlinie, "Andere Idee", "Filter zurücksetzen" und Hinweis "N passende Aktivitäten"
-4. **Fußbereich:** Hinweis zum Entwurf und Link "Datenschutz"
+4. **Fußbereich:** Link "Datenschutz"
 
 ### Favoritenseite
 
-- Kopfbereich genau wie auf der Startseite (gleiche Höhe, Überschriftgröße und Position): Überschrift "Favoriten", Claim "Deine gemerkten Ideen.", Hinweis, dass die Favoriten nur in diesem Browser gespeichert werden
+- Kopfbereich genau wie auf der Startseite (gleiche Höhe, Überschriftgröße und Position): Überschrift "Favoriten", Claim "Deine gemerkten Ideen.", Einleitungssatz und Hinweis unter der Liste, dass die Favoriten nur in diesem Browser gespeichert sind und beim Löschen von Verlauf und Websitedaten verloren gehen
 - Leiste mit Anzahl ("3 Favoriten") und Link "Zurück zum Entdecken"
 - Raster aus weißen Karten (3 Spalten Desktop, 2 Tablet, 1 Handy), neueste Favoriten zuerst. Jede Karte: Foto (oder Emoji auf Buttergelb) mit Ort-Etikett, Herz-Button oben rechts zum Entfernen, Kategorie-Tags, Titel in Schreibschrift, Dauer/Personen/Kosten, Beschreibung
 - Entfernen blendet eine Meldung mit "Rückgängig" ein (Fokus springt dorthin, Screenreader erhalten die Meldung über `role="status"`)
@@ -138,7 +138,7 @@ Maximale Inhaltsbreite 1120 px (Seitenabstand 32 px). Der Kopfbereich geht über
 - Dropdowns mit `label`, Kategorien als `fieldset`/`legend`
 - Neues Ergebnis wird Screenreadern angekündigt (`aria-live="polite"`)
 - Gewählte Chips sind nicht nur durch Farbe erkennbar (zusätzlich Haken-Symbol und Rahmen)
-- Deaktivierte Navigationspunkte und Buttons haben den Zusatz "(kommt bald)" für Screenreader
+- Eine Schaltfläche, die gerade nicht benutzbar ist (z. B. "Andere Idee" bei nur einem Treffer), ist deaktiviert
 - "Merken" ist ein Schalter (`aria-pressed`), der Zähler in der Navigation wird Screenreadern vorgelesen
 - Mindesthöhe für Bedienelemente: 44 px
 - Fotos sind dekorativ (`alt=""`), der Titel steht direkt daneben
